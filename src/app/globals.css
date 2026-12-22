@@ -116,11 +116,26 @@ a {
 }
 
 .calculator-surface {
+  position: relative;
+  background-color: #fafbfa;
+}
+
+.calculator-surface::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background-color: #fafbfa;
   background-image: url("/backgrounds/greenhouse.jpg");
   background-repeat: no-repeat;
   background-position: center top;
-  background-size: 100% auto;
+  background-size: cover;
+}
+
+.calculator-surface > .site-main {
+  position: relative;
+  z-index: 1;
 }
 
 .calculator-page {
@@ -578,6 +593,7 @@ textarea {
 
 .page-hero {
   position: relative;
+  z-index: 2;
   margin-bottom: 1.25rem;
 }
 
@@ -598,6 +614,8 @@ textarea {
 }
 
 .site-footer {
+  position: relative;
+  z-index: 2;
   margin-top: auto;
 }
 
@@ -725,6 +743,10 @@ textarea {
   .atmosphere,
   .calculator-surface {
     background: #fff;
+  }
+
+  .calculator-surface::before {
+    display: none;
   }
 
   header:not(.print-report-header),

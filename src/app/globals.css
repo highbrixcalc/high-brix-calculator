@@ -135,6 +135,10 @@ a {
 }
 
 .calculator-intro + * {
+  margin-top: 1rem;
+}
+
+.calculator-intro-spaced + * {
   margin-top: 2rem;
 }
 

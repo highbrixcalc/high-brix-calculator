@@ -111,6 +111,33 @@ a {
   padding-bottom: 4rem;
 }
 
+.calculator-page {
+  --ink: #2c3a30;
+  --ink-muted: #2c3a30;
+  color: var(--ink);
+}
+
+.calculator-intro {
+  text-align: center;
+  padding-bottom: 1rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.calculator-intro .chip {
+  margin-inline: auto;
+}
+
+.calculator-intro-text {
+  margin: 0.75rem auto 0;
+  max-width: 40rem;
+  color: var(--ink);
+}
+
+.calculator-intro + * {
+  margin-top: 1rem;
+}
+
 .calculator-unit {
   width: 100%;
   max-width: 48rem;

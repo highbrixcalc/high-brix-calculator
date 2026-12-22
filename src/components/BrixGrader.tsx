@@ -21,6 +21,7 @@ import {
   type PestPressureStatus,
 } from "@/lib/brixPestPressure";
 import { BrixHistoryLog } from "@/components/BrixHistoryLog";
+import { BrixPageIntro } from "@/components/BrixPageIntro";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
   formatCategoryOptionLabel,
@@ -239,6 +240,7 @@ export function BrixGrader() {
   return (
     <div className="space-y-4">
       <div className="panel space-y-4 p-4 sm:p-5">
+        <BrixPageIntro />
         <h2 className="display text-2xl">{t("brix.grader.title")}</h2>
 
         <label>

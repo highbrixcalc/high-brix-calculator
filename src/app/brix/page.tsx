@@ -1,5 +1,4 @@
 import { BrixGrader } from "@/components/BrixGrader";
-import { BrixPageIntro } from "@/components/BrixPageIntro";
 import { BrixReference } from "@/components/BrixReference";
 import { PageHero } from "@/components/PageHero";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -15,9 +14,8 @@ export default function BrixPage() {
     <>
       <SiteHeader />
       <PageHero titleKey="brix.page.title" />
-      <main className="site-container site-main">
-        <BrixPageIntro />
-        <div className="calculator-unit mt-6">
+      <main className="site-container site-main calculator-page">
+        <div className="calculator-unit">
           <BrixGrader />
         </div>
         <div className="calculator-unit mt-8">

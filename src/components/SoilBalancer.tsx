@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { SoilPageIntro } from "@/components/SoilPageIntro";
 import {
   formatEpsomRemainingBalance,
   SoilPrintReport,
@@ -725,6 +726,7 @@ export function SoilBalancer() {
           else submitDiy();
         }}
       >
+        <SoilPageIntro />
         <div
           className="flex flex-wrap gap-2"
           role="group"

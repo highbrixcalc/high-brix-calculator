@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { FoliarPageIntro } from "@/components/FoliarPageIntro";
 import { FoliarPrintReport } from "@/components/FoliarPrintReport";
 import { CROP_BRIX_TABLE } from "@/lib/soilCalculator";
 import { readActiveSoilPh } from "@/lib/activeSoilReport";
@@ -265,6 +266,7 @@ export function FoliarAdvisor() {
   return (
     <div className="space-y-4">
       <div className="panel space-y-0 p-4 sm:p-5 foliar-print-hide">
+        <FoliarPageIntro />
         <FoliarHowTo t={t} />
         <form
           className="space-y-4 border-t border-[var(--line)] pt-4"

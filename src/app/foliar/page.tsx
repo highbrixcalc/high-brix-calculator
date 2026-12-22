@@ -1,5 +1,4 @@
 import { FoliarAdvisor } from "@/components/FoliarAdvisor";
-import { FoliarPageIntro } from "@/components/FoliarPageIntro";
 import { PageHero } from "@/components/PageHero";
 import { SiteHeader } from "@/components/SiteHeader";
 
@@ -14,10 +13,8 @@ export default function FoliarPage() {
     <>
       <SiteHeader />
       <PageHero titleKey="foliar.page.title" />
-      <main className="site-container site-main">
-        <FoliarPageIntro />
-
-        <div className="calculator-unit mt-6">
+      <main className="site-container site-main calculator-page">
+        <div className="calculator-unit">
           <FoliarAdvisor />
         </div>
       </main>

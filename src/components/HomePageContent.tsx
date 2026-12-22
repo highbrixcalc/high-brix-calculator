@@ -26,11 +26,11 @@ export function HomePageContent() {
 
   return (
     <main>
-      <section className="mx-auto max-w-5xl px-4 pb-16 pt-16 sm:pb-20 sm:pt-24">
+      <section className="site-container pb-16 pt-16 sm:pb-20 sm:pt-24">
         <p className="fade-up chip w-fit text-[var(--brand)]">
           {t("home.chip")}
         </p>
-        <h1 className="display fade-up-delay mt-6 max-w-3xl text-5xl leading-[1.05] text-[var(--ink)] sm:text-6xl">
+        <h1 className="display fade-up-delay mt-6 max-w-3xl text-5xl leading-[1.05] text-[var(--heading)] sm:text-6xl">
           {t("home.title")}
         </h1>
         <p className="fade-up-delay-2 mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
@@ -49,7 +49,7 @@ export function HomePageContent() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-20 sm:pb-28">
+      <section className="site-container pb-20 sm:pb-28">
         <h2 className="display text-3xl sm:text-4xl">{t("home.toolsTitle")}</h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
           {t("home.toolsSubtitle")}

@@ -2,60 +2,182 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useState } from "react";
 import { useLanguage, type Lang } from "@/lib/i18n/LanguageContext";
-
-const NAV = [
-  { href: "/", key: "nav.home" },
-  { href: "/soil", key: "nav.soil" },
-  { href: "/brix", key: "nav.brix" },
-  { href: "/foliar", key: "nav.foliar" },
-] as const;
+import {
+  isExternalHref,
+  menuItemIsActive,
+  siteMenu,
+  type SiteMenuItem,
+} from "@/lib/nav/siteMenu";
 
 const LANGS: Lang[] = ["en", "es"];
+
+function MenuLink({
+  item,
+  active,
+  className,
+  onNavigate,
+}: {
+  item: SiteMenuItem;
+  active: boolean;
+  className: string;
+  onNavigate?: () => void;
+}) {
+  const { t } = useLanguage();
+  const label = t(item.labelKey);
+
+  if (isExternalHref(item.href)) {
+    return (
+      <a href={item.href} className={className} onClick={onNavigate}>
+        {label}
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={item.href}
+      className={className}
+      aria-current={active ? "page" : undefined}
+      onClick={onNavigate}
+    >
+      {label}
+    </Link>
+  );
+}
+
+function DesktopItem({ item, pathname }: { item: SiteMenuItem; pathname: string }) {
+  const { t } = useLanguage();
+  const active = menuItemIsActive(item, pathname);
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+
+  if (!item.children?.length) {
+    return (
+      <li>
+        <MenuLink
+          item={item}
+          active={active}
+          className={`site-nav-link${active ? " is-active" : ""}`}
+        />
+      </li>
+    );
+  }
+
+  return (
+    <li
+      className={`site-nav-parent${active ? " is-active" : ""}${open ? " is-open" : ""}`}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <MenuLink
+        item={item}
+        active={active}
+        className={`site-nav-link${active ? " is-active" : ""}`}
+      />
+      <button
+        type="button"
+        className="site-nav-caret"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={t("nav.submenu")}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span aria-hidden>▾</span>
+      </button>
+      <ul id={menuId} className="site-nav-submenu">
+        {item.children.map((child) => {
+          const childActive = menuItemIsActive(child, pathname);
+          return (
+            <li key={`${child.labelKey}-${child.href}`}>
+              <MenuLink
+                item={child}
+                active={childActive}
+                className={`site-nav-sublink${childActive ? " is-active" : ""}`}
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </li>
+  );
+}
+
+function MobileItem({
+  item,
+  pathname,
+  onNavigate,
+}: {
+  item: SiteMenuItem;
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const active = menuItemIsActive(item, pathname);
+
+  return (
+    <li>
+      <MenuLink
+        item={item}
+        active={active && !item.children?.length}
+        className={`site-nav-mobile-link${active ? " is-active" : ""}`}
+        onNavigate={onNavigate}
+      />
+      {item.children?.length ? (
+        <ul className="site-nav-mobile-sub">
+          {item.children.map((child) => {
+            const childActive = menuItemIsActive(child, pathname);
+            return (
+              <li key={`${child.labelKey}-${child.href}`}>
+                <MenuLink
+                  item={child}
+                  active={childActive}
+                  className={`site-nav-mobile-link is-child${childActive ? " is-active" : ""}`}
+                  onNavigate={onNavigate}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </li>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { lang, setLang, t } = useLanguage();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 sm:py-5">
-        <Link href="/" className="display shrink-0 text-2xl leading-none text-[var(--ink)]">
+    <header className="site-header">
+      <div className="site-container site-header-bar">
+        <Link href="/" className="site-logo">
           High Brix Calc
         </Link>
-        <div className="flex min-w-0 basis-full items-center justify-between gap-3 sm:basis-auto sm:justify-end">
-          <nav className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm" aria-label="Primary">
-            {NAV.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-              const label =
-                item.href === "/" && !active ? t("nav.backHome") : t(item.key);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`whitespace-nowrap transition-colors ${
-                    active
-                      ? "font-bold text-[var(--brand)]"
-                      : "text-[var(--ink-muted)] hover:text-[var(--brand)]"
-                  }`}
-                >
-                  {label}
-                </Link>
-              );
-            })}
-          </nav>
-          <div
-            className="flex shrink-0 items-center gap-0.5 rounded-[4px] border border-[var(--line)] bg-white px-1 py-0.5 text-xs font-bold tracking-wide"
-            role="group"
-            aria-label="Language"
-          >
+
+        <nav className="site-nav-desktop" aria-label={t("nav.primary")}>
+          <ul className="site-nav-list">
+            {siteMenu.map((item) => (
+              <DesktopItem
+                key={`${item.labelKey}-${item.href}`}
+                item={item}
+                pathname={pathname}
+              />
+            ))}
+          </ul>
+        </nav>
+
+        <div className="site-header-tools">
+          <div className="site-lang" role="group" aria-label={t("nav.language")}>
             {LANGS.map((code, index) => (
-              <span key={code} className="flex items-center">
+              <span key={code} className="site-lang-item">
                 {index > 0 ? (
-                  <span className="px-0.5 text-[var(--ink-muted)]" aria-hidden>
+                  <span className="site-lang-sep" aria-hidden>
                     |
                   </span>
                 ) : null}
@@ -63,19 +185,43 @@ export function SiteHeader() {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={lang === code}
-                  className={`rounded-[4px] px-1.5 py-0.5 uppercase transition-colors ${
-                    lang === code
-                      ? "text-[var(--brand)]"
-                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                  }`}
+                  className={lang === code ? "is-active" : undefined}
                 >
                   {code}
                 </button>
               </span>
             ))}
           </div>
+          <button
+            type="button"
+            className="site-menu-toggle"
+            aria-expanded={mobileOpen}
+            aria-controls="site-mobile-nav"
+            onClick={() => setMobileOpen((value) => !value)}
+          >
+            {mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
+          </button>
         </div>
       </div>
+
+      {mobileOpen ? (
+        <nav
+          id="site-mobile-nav"
+          className="site-nav-mobile"
+          aria-label={t("nav.primary")}
+        >
+          <ul>
+            {siteMenu.map((item) => (
+              <MobileItem
+                key={`${item.labelKey}-${item.href}`}
+                item={item}
+                pathname={pathname}
+                onNavigate={() => setMobileOpen(false)}
+              />
+            ))}
+          </ul>
+        </nav>
+      ) : null}
     </header>
   );
 }

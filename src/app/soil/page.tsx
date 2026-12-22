@@ -1,7 +1,6 @@
 import { PageHero } from "@/components/PageHero";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SoilBalancer } from "@/components/SoilBalancer";
-import { SoilPageIntro } from "@/components/SoilPageIntro";
 
 export const metadata = {
   title: "Soil Balancing | High Brix Calc",
@@ -14,12 +13,13 @@ export default function SoilPage() {
     <>
       <SiteHeader />
       <PageHero titleKey="soil.page.title" />
-      <main className="site-container site-main">
-        <SoilPageIntro />
-        <div className="calculator-unit mt-6">
-          <SoilBalancer />
-        </div>
-      </main>
+      <div className="calculator-surface">
+        <main className="site-container site-main calculator-page">
+          <div className="calculator-unit">
+            <SoilBalancer />
+          </div>
+        </main>
+      </div>
     </>
   );
 }

@@ -6,13 +6,9 @@ export function FoliarPageIntro() {
   const { t } = useLanguage();
 
   return (
-    <>
-      <p className="chip w-fit text-[var(--brand)] foliar-print-hide">
-        {t("foliar.page.chip")}
-      </p>
-      <p className="mt-3 max-w-3xl text-[var(--ink-muted)] foliar-print-hide">
-        {t("foliar.page.subtitle")}
-      </p>
-    </>
+    <div className="calculator-intro foliar-print-hide">
+      <p className="chip text-[var(--brand)]">{t("foliar.page.chip")}</p>
+      <p className="calculator-intro-text">{t("foliar.page.subtitle")}</p>
+    </div>
   );
 }

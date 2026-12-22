@@ -13,11 +13,13 @@ export default function SoilPage() {
     <>
       <SiteHeader />
       <PageHero titleKey="soil.page.title" />
-      <main className="site-container site-main calculator-page">
-        <div className="calculator-unit">
-          <SoilBalancer />
-        </div>
-      </main>
+      <div className="calculator-surface">
+        <main className="site-container site-main calculator-page">
+          <div className="calculator-unit">
+            <SoilBalancer />
+          </div>
+        </main>
+      </div>
     </>
   );
 }

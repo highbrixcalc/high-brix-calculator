@@ -14,14 +14,16 @@ export default function BrixPage() {
     <>
       <SiteHeader />
       <PageHero titleKey="brix.page.title" />
-      <main className="site-container site-main calculator-page">
-        <div className="calculator-unit">
-          <BrixGrader />
-        </div>
-        <div className="calculator-unit mt-8">
-          <BrixReference />
-        </div>
-      </main>
+      <div className="calculator-surface">
+        <main className="site-container site-main calculator-page">
+          <div className="calculator-unit">
+            <BrixGrader />
+          </div>
+          <div className="calculator-unit mt-8">
+            <BrixReference />
+          </div>
+        </main>
+      </div>
     </>
   );
 }

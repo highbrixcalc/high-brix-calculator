@@ -13,11 +13,13 @@ export default function FoliarPage() {
     <>
       <SiteHeader />
       <PageHero titleKey="foliar.page.title" />
-      <main className="site-container site-main calculator-page">
-        <div className="calculator-unit">
-          <FoliarAdvisor />
-        </div>
-      </main>
+      <div className="calculator-surface">
+        <main className="site-container site-main calculator-page">
+          <div className="calculator-unit">
+            <FoliarAdvisor />
+          </div>
+        </main>
+      </div>
     </>
   );
 }

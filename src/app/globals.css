@@ -111,6 +111,18 @@ a {
   padding-bottom: 4rem;
 }
 
+.page-hero:has(+ .calculator-surface) {
+  margin-bottom: 0;
+}
+
+.calculator-surface {
+  background-color: #fafbfa;
+  background-image: url("/backgrounds/greenhouse.jpg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
+}
+
 .calculator-page {
   --ink: #2c3a30;
   --ink-muted: #2c3a30;
@@ -710,7 +722,8 @@ textarea {
     display: none !important;
   }
 
-  .atmosphere {
+  .atmosphere,
+  .calculator-surface {
     background: #fff;
   }
 

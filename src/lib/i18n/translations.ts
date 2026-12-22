@@ -19,11 +19,6 @@ export const translations = {
       tagline:
         "Biological and High-Brix soil balancing, plant °Brix targets, and foliar advice.",
     },
-    hero: {
-      soilAlt: "Seedlings growing in garden soil",
-      brixAlt: "Fresh fruit used for sap Brix readings",
-      foliarAlt: "Green plant leaves",
-    },
     home: {
       chip: "Reams / Morgan Method",
       title: "High Brix Calc",
@@ -851,11 +846,6 @@ export const translations = {
       copyright: "© {year} High Brix Calc. Todos los derechos reservados.",
       tagline:
         "Equilibrio biológico de suelo High-Brix, objetivos de °Brix de la planta y consejo foliar.",
-    },
-    hero: {
-      soilAlt: "Plántulas creciendo en tierra de jardín",
-      brixAlt: "Fruta fresca usada para lecturas de Brix de savia",
-      foliarAlt: "Hojas verdes de planta",
     },
     home: {
       chip: "Método Reams / Morgan",

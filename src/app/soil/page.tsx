@@ -13,11 +13,7 @@ export default function SoilPage() {
   return (
     <>
       <SiteHeader />
-      <PageHero
-        titleKey="soil.page.title"
-        imageSrc="/heroes/soil.jpg"
-        imageAltKey="hero.soilAlt"
-      />
+      <PageHero titleKey="soil.page.title" />
       <main className="site-container site-main">
         <SoilPageIntro />
         <div className="mt-6">

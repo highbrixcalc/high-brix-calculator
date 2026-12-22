@@ -13,11 +13,7 @@ export default function FoliarPage() {
   return (
     <>
       <SiteHeader />
-      <PageHero
-        titleKey="foliar.page.title"
-        imageSrc="/heroes/foliar.jpg"
-        imageAltKey="hero.foliarAlt"
-      />
+      <PageHero titleKey="foliar.page.title" />
       <main className="site-container site-main">
         <FoliarPageIntro />
 

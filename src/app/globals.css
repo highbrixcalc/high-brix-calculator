@@ -485,7 +485,7 @@ textarea {
 
 .page-hero-band {
   background: var(--subheader);
-  padding: 80px 0 96px;
+  padding: 80px 0;
   text-align: center;
 }
 
@@ -497,21 +497,6 @@ textarea {
   line-height: 1.2;
   font-weight: 400;
   letter-spacing: 1px;
-}
-
-.page-hero-media {
-  display: flex;
-  justify-content: center;
-  margin-top: -56px;
-}
-
-.page-hero-media img {
-  width: 112px;
-  height: 112px;
-  object-fit: cover;
-  border-radius: 999px;
-  border: 6px solid #fafbfa;
-  background: #fafbfa;
 }
 
 .site-footer {
@@ -577,7 +562,7 @@ textarea {
   }
 
   .page-hero-band {
-    padding: 100px 0 110px;
+    padding: 100px 0;
   }
 
   .page-hero-title {

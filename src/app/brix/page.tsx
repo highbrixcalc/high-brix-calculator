@@ -14,11 +14,7 @@ export default function BrixPage() {
   return (
     <>
       <SiteHeader />
-      <PageHero
-        titleKey="brix.page.title"
-        imageSrc="/heroes/brix.jpg"
-        imageAltKey="hero.brixAlt"
-      />
+      <PageHero titleKey="brix.page.title" />
       <main className="site-container site-main">
         <BrixPageIntro />
         <div className="mt-6">

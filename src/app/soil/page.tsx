@@ -16,7 +16,7 @@ export default function SoilPage() {
       <PageHero titleKey="soil.page.title" />
       <main className="site-container site-main">
         <SoilPageIntro />
-        <div className="mt-6">
+        <div className="calculator-unit mt-6">
           <SoilBalancer />
         </div>
       </main>

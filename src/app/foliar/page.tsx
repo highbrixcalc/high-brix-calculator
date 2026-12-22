@@ -17,7 +17,7 @@ export default function FoliarPage() {
       <main className="site-container site-main">
         <FoliarPageIntro />
 
-        <div className="mt-6">
+        <div className="calculator-unit mt-6">
           <FoliarAdvisor />
         </div>
       </main>

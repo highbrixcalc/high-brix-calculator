@@ -17,10 +17,10 @@ export default function BrixPage() {
       <PageHero titleKey="brix.page.title" />
       <main className="site-container site-main">
         <BrixPageIntro />
-        <div className="mt-6">
+        <div className="calculator-unit mt-6">
           <BrixGrader />
         </div>
-        <div className="mt-8">
+        <div className="calculator-unit mt-8">
           <BrixReference />
         </div>
       </main>

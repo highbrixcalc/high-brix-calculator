@@ -111,6 +111,12 @@ a {
   padding-bottom: 4rem;
 }
 
+.calculator-unit {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
 button,
 input,
 select,
@@ -690,7 +696,8 @@ textarea {
   }
 
   main,
-  .site-container {
+  .site-container,
+  .calculator-unit {
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;

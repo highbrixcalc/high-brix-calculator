@@ -2,13 +2,27 @@ export const translations = {
   en: {
     nav: {
       home: "Home",
+      website: "Website",
+      calculators: "Calculators",
       soil: "Soil",
       brix: "Brix",
       foliar: "Foliar & Drench",
       backHome: "Back to Home",
+      primary: "Primary",
+      language: "Language",
+      openMenu: "Menu",
+      closeMenu: "Close",
+      submenu: "Show submenu",
     },
     footer: {
       copyright: "© {year} High Brix Calc. All rights reserved.",
+      tagline:
+        "Biological and High-Brix soil balancing, plant °Brix targets, and foliar advice.",
+    },
+    hero: {
+      soilAlt: "Seedlings growing in garden soil",
+      brixAlt: "Fresh fruit used for sap Brix readings",
+      foliarAlt: "Green plant leaves",
     },
     home: {
       chip: "Reams / Morgan Method",
@@ -821,13 +835,27 @@ export const translations = {
   es: {
     nav: {
       home: "Inicio",
+      website: "Sitio web",
+      calculators: "Calculadoras",
       soil: "Suelo",
       brix: "Brix",
       foliar: "Foliar y Riego",
       backHome: "Volver al inicio",
+      primary: "Principal",
+      language: "Idioma",
+      openMenu: "Menú",
+      closeMenu: "Cerrar",
+      submenu: "Mostrar submenú",
     },
     footer: {
       copyright: "© {year} High Brix Calc. Todos los derechos reservados.",
+      tagline:
+        "Equilibrio biológico de suelo High-Brix, objetivos de °Brix de la planta y consejo foliar.",
+    },
+    hero: {
+      soilAlt: "Plántulas creciendo en tierra de jardín",
+      brixAlt: "Fruta fresca usada para lecturas de Brix de savia",
+      foliarAlt: "Hojas verdes de planta",
     },
     home: {
       chip: "Método Reams / Morgan",

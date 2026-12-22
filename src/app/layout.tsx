@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Lato, Lora } from "next/font/google";
+import { Caudex, Lato } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-const lora = Lora({
-  variable: "--font-lora",
+const caudex = Caudex({
+  variable: "--font-caudex",
   subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#fafbfa",
 };
 
 export default function RootLayout({
@@ -36,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lora.variable} ${lato.variable}`}>
+    <html lang="en" className={`${caudex.variable} ${lato.variable}`}>
       <body className="antialiased">
         <LanguageProvider>
           <div className="atmosphere flex min-h-dvh flex-col">

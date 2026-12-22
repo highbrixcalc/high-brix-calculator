@@ -84,7 +84,7 @@ function DesktopItem({ item, pathname }: { item: SiteMenuItem; pathname: string 
         aria-label={t("nav.submenu")}
         onClick={() => setOpen((value) => !value)}
       >
-        <span aria-hidden>▾</span>
+        <span className="site-nav-caret-icon" aria-hidden />
       </button>
       <ul id={menuId} className="site-nav-submenu">
         {item.children.map((child) => {

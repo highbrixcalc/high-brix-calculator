@@ -1193,7 +1193,7 @@ export function SoilBalancer() {
           </p>
         )}
 
-        <button type="submit" className="btn btn-primary w-full sm:w-auto">
+        <button type="submit" className="btn btn-primary calculator-submit w-full sm:w-auto">
           {t("soil.form.balanceSoil")}
         </button>
       </form>

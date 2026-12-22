@@ -135,7 +135,11 @@ a {
 }
 
 .calculator-intro + * {
-  margin-top: 1rem;
+  margin-top: 2rem;
+}
+
+.calculator-page form > .calculator-submit {
+  margin-top: 2rem;
 }
 
 .calculator-unit {

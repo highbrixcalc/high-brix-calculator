@@ -601,6 +601,7 @@ textarea {
   background: var(--subheader);
   padding: 80px 0;
   text-align: center;
+  border-bottom: 2px solid #ffffff;
 }
 
 .page-hero-title {

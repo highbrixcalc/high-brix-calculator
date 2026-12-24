@@ -601,7 +601,7 @@ textarea {
   background: var(--subheader);
   padding: 80px 0;
   text-align: center;
-  border-bottom: 2px solid #ffffff;
+  border-bottom: 2px solid #f0f0f0;
 }
 
 .page-hero-title {
@@ -623,6 +623,10 @@ textarea {
 .site-footer-widgets {
   background: var(--subheader);
   padding: 56px 0;
+}
+
+.calculator-surface + .site-footer .site-footer-widgets {
+  border-top: 2px solid #f0f0f0;
 }
 
 .site-footer-grid {

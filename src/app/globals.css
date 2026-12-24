@@ -397,11 +397,18 @@ textarea {
 }
 
 .site-logo {
-  flex-shrink: 0;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  line-height: 1;
-  color: var(--heading);
+  display: flex;
+  align-items: center;
+  flex-shrink: 1;
+  min-width: 0;
+  line-height: 0;
+}
+
+.site-logo img {
+  display: block;
+  width: min(342px, calc(100vw - 168px));
+  height: auto;
+  max-height: 46px;
 }
 
 .site-nav-desktop {

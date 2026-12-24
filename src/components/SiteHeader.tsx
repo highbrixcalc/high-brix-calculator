@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
@@ -157,7 +158,13 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-container site-header-bar">
         <Link href="/" className="site-logo">
-          High Brix Calc
+          <Image
+            src="/high-brix-logo.png"
+            alt={t("nav.logo")}
+            width={3170}
+            height={426}
+            priority
+          />
         </Link>
 
         <nav className="site-nav-desktop" aria-label={t("nav.primary")}>

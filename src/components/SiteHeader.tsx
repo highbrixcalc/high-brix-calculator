@@ -135,18 +135,35 @@ function MobileItem({
   pathname: string;
   onNavigate: () => void;
 }) {
+  const { t } = useLanguage();
   const active = menuItemIsActive(item, pathname);
+  const submenuId = useId();
+  const [submenuOpen, setSubmenuOpen] = useState(true);
 
   return (
-    <li>
-      <MenuLink
-        item={item}
-        active={active && !item.children?.length}
-        className={`site-side-link${active ? " is-active" : ""}`}
-        onNavigate={onNavigate}
-      />
-      {item.children?.length ? (
-        <ul className="site-side-sub">
+    <li className={item.children?.length ? "has-submenu" : undefined}>
+      <div className="site-side-row">
+        <MenuLink
+          item={item}
+          active={active && !item.children?.length}
+          className={`site-side-link${active ? " is-active" : ""}`}
+          onNavigate={onNavigate}
+        />
+        {item.children?.length ? (
+          <button
+            type="button"
+            className="site-side-submenu-toggle"
+            aria-expanded={submenuOpen}
+            aria-controls={submenuId}
+            aria-label={submenuOpen ? t("nav.hideSubmenu") : t("nav.submenu")}
+            onClick={() => setSubmenuOpen((value) => !value)}
+          >
+            <span aria-hidden>{submenuOpen ? "−" : "+"}</span>
+          </button>
+        ) : null}
+      </div>
+      {item.children?.length && submenuOpen ? (
+        <ul id={submenuId} className="site-side-sub">
           {item.children.map((child) => {
             const childActive = menuItemIsActive(child, pathname);
             return (

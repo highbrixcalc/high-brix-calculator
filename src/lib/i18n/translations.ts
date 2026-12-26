@@ -16,6 +16,7 @@ export const translations = {
       openMenu: "Open menu",
       closeMenu: "Close menu",
       submenu: "Show submenu",
+      hideSubmenu: "Hide submenu",
       logo: "High Brix Calc",
     },
     footer: {
@@ -848,6 +849,7 @@ export const translations = {
       openMenu: "Abrir menú",
       closeMenu: "Cerrar menú",
       submenu: "Mostrar submenú",
+      hideSubmenu: "Ocultar submenú",
       logo: "High Brix Calc",
     },
     footer: {

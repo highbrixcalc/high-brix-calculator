@@ -606,7 +606,7 @@ textarea {
   right: 0;
   z-index: 60;
   display: flex;
-  width: min(300px, 88vw);
+  width: min(344px, 94vw);
   height: 100%;
   flex-direction: column;
   overflow: auto;
@@ -668,22 +668,56 @@ textarea {
   margin-bottom: 20px;
 }
 
+.site-side-list > li {
+  border-top: 1px solid rgba(44, 58, 48, 0.12);
+}
+
+.site-side-list > li:last-child {
+  border-bottom: 1px solid rgba(44, 58, 48, 0.12);
+}
+
+.site-side-row {
+  display: flex;
+  align-items: stretch;
+}
+
 .site-side-link {
   display: block;
-  padding: 11px 16px 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 12px 12px 20px;
   color: #2c3a30;
-  text-align: center;
-  white-space: nowrap;
+  text-align: left;
+  letter-spacing: 0.4px;
+}
+
+.site-side-submenu-toggle {
+  flex: 0 0 44px;
+  width: 44px;
+  border: 0;
+  background: transparent;
+  color: #2c3a30;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-side-sub {
+  background: #f2f2f2;
+}
+
+.site-side-sub li {
+  border-top: 1px solid rgba(44, 58, 48, 0.1);
 }
 
 .site-side-link.is-child {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  font-size: 14px;
+  padding: 11px 20px 11px 36px;
+  font-size: 15px;
 }
 
 .site-side-link:hover,
-.site-side-link.is-active {
+.site-side-link.is-active,
+.site-side-submenu-toggle:hover {
   color: #1c4e2a;
 }
 

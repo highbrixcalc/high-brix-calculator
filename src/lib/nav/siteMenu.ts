@@ -11,20 +11,8 @@
  * 4. Nest items by adding a `children` array. Nested items appear under
  *    that primary item (desktop dropdown, indented on mobile).
  *
- * Example — primary item with nested calculators:
- *
- *   {
- *     labelKey: "nav.calculators",
- *     href: "https://calculator.highbrixcalc.com/",
- *     children: [
- *       { labelKey: "nav.soil", href: "/soil" },
- *       { labelKey: "nav.brix", href: "/brix" },
- *       { labelKey: "nav.foliar", href: "/foliar" },
- *     ],
- *   }
- *
- * App Home stays in this menu until the WordPress home page replaces it.
- * Remove the Home item later; do not delete the `/` route until Diane asks.
+ * Matches the WordPress top menu: Home, About, Calculator & Tools
+ * (Soil, Brix, Foliar & Drench), FAQ, Contact us.
  */
 
 export type SiteMenuItem = {
@@ -37,17 +25,19 @@ export type SiteMenuItem = {
 };
 
 export const siteMenu: SiteMenuItem[] = [
-  { labelKey: "nav.home", href: "/" },
-  { labelKey: "nav.website", href: "https://highbrixcalc.com" },
+  { labelKey: "nav.home", href: "https://highbrixcalc.com/" },
+  { labelKey: "nav.about", href: "https://highbrixcalc.com/about/" },
   {
     labelKey: "nav.calculators",
-    href: "/soil",
+    href: "/",
     children: [
       { labelKey: "nav.soil", href: "/soil" },
       { labelKey: "nav.brix", href: "/brix" },
       { labelKey: "nav.foliar", href: "/foliar" },
     ],
   },
+  { labelKey: "nav.faq", href: "https://highbrixcalc.com/faq/" },
+  { labelKey: "nav.contact", href: "https://highbrixcalc.com/contact/" },
 ];
 
 export function isExternalHref(href: string): boolean {

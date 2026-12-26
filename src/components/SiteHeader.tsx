@@ -235,8 +235,8 @@ export function SiteHeader() {
           <Image
             src="/logo-highbrixcalc-720.png"
             alt={t("nav.logo")}
-            width={720}
-            height={81}
+            width={270}
+            height={30}
             priority
           />
         </Link>

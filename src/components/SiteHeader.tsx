@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useLanguage, type Lang } from "@/lib/i18n/LanguageContext";
 import {
   isExternalHref,
@@ -13,6 +13,7 @@ import {
 } from "@/lib/nav/siteMenu";
 
 const LANGS: Lang[] = ["en", "es"];
+const DESKTOP_MENU_QUERY = "(min-width: 1240px)";
 
 function MenuLink({
   item,
@@ -45,6 +46,26 @@ function MenuLink({
     >
       {label}
     </Link>
+  );
+}
+
+function LanguageSwitch({ className }: { className: string }) {
+  const { lang, setLang, t } = useLanguage();
+
+  return (
+    <div className={className} role="group" aria-label={t("nav.language")}>
+      {LANGS.map((code) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => setLang(code)}
+          aria-pressed={lang === code}
+          className={lang === code ? "is-active" : undefined}
+        >
+          {code}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -121,11 +142,11 @@ function MobileItem({
       <MenuLink
         item={item}
         active={active && !item.children?.length}
-        className={`site-nav-mobile-link${active ? " is-active" : ""}`}
+        className={`site-side-link${active ? " is-active" : ""}`}
         onNavigate={onNavigate}
       />
       {item.children?.length ? (
-        <ul className="site-nav-mobile-sub">
+        <ul className="site-side-sub">
           {item.children.map((child) => {
             const childActive = menuItemIsActive(child, pathname);
             return (
@@ -133,7 +154,7 @@ function MobileItem({
                 <MenuLink
                   item={child}
                   active={childActive}
-                  className={`site-nav-mobile-link is-child${childActive ? " is-active" : ""}`}
+                  className={`site-side-link is-child${childActive ? " is-active" : ""}`}
                   onNavigate={onNavigate}
                 />
               </li>
@@ -147,22 +168,58 @@ function MobileItem({
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { lang, setLang, t } = useLanguage();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { t } = useLanguage();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setMobileOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const media = window.matchMedia(DESKTOP_MENU_QUERY);
+    const onChange = () => {
+      if (media.matches) {
+        setMenuOpen(false);
+      }
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
   return (
     <header className="site-header">
       <div className="site-container site-header-bar">
         <Link href="/" className="site-logo">
           <Image
-            src="/high-brix-logo.png"
+            src="/logo-highbrixcalc-720.png"
             alt={t("nav.logo")}
-            width={3170}
-            height={426}
+            width={720}
+            height={81}
             priority
           />
         </Link>
@@ -180,55 +237,67 @@ export function SiteHeader() {
         </nav>
 
         <div className="site-header-tools">
-          <div className="site-lang" role="group" aria-label={t("nav.language")}>
-            {LANGS.map((code, index) => (
-              <span key={code} className="site-lang-item">
-                {index > 0 ? (
-                  <span className="site-lang-sep" aria-hidden>
-                    |
-                  </span>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={() => setLang(code)}
-                  aria-pressed={lang === code}
-                  className={lang === code ? "is-active" : undefined}
-                >
-                  {code}
-                </button>
-              </span>
-            ))}
-          </div>
+          <LanguageSwitch className="site-lang" />
           <button
+            ref={toggleRef}
             type="button"
             className="site-menu-toggle"
-            aria-expanded={mobileOpen}
-            aria-controls="site-mobile-nav"
-            onClick={() => setMobileOpen((value) => !value)}
+            aria-expanded={menuOpen}
+            aria-controls="site-side-nav"
+            aria-label={t("nav.openMenu")}
+            onClick={() => setMenuOpen(true)}
           >
-            {mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
+            <span className="site-menu-toggle-icon" aria-hidden>
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
         </div>
       </div>
 
-      {mobileOpen ? (
-        <nav
-          id="site-mobile-nav"
-          className="site-nav-mobile"
-          aria-label={t("nav.primary")}
-        >
-          <ul>
-            {siteMenu.map((item) => (
-              <MobileItem
-                key={`${item.labelKey}-${item.href}`}
-                item={item}
-                pathname={pathname}
-                onNavigate={() => setMobileOpen(false)}
-              />
-            ))}
-          </ul>
-        </nav>
-      ) : null}
+      <div
+        className={`site-side-overlay${menuOpen ? " is-open" : ""}`}
+        hidden={!menuOpen}
+        onClick={() => {
+          setMenuOpen(false);
+          toggleRef.current?.focus();
+        }}
+      />
+
+      <nav
+        id="site-side-nav"
+        className={`site-side-nav${menuOpen ? " is-open" : ""}`}
+        aria-label={t("nav.primary")}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen ? true : undefined}
+      >
+        <div className="site-side-top">
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="site-side-close"
+            aria-label={t("nav.closeMenu")}
+            onClick={() => {
+              setMenuOpen(false);
+              toggleRef.current?.focus();
+            }}
+          >
+            <span aria-hidden>×</span>
+          </button>
+        </div>
+        <LanguageSwitch className="site-side-lang" />
+        <ul className="site-side-list">
+          {siteMenu.map((item) => (
+            <MobileItem
+              key={`${item.labelKey}-${item.href}`}
+              item={item}
+              pathname={pathname}
+              onNavigate={() => setMenuOpen(false)}
+            />
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

@@ -8,16 +8,25 @@ import {
 } from "./siteMenu";
 
 describe("siteMenu", () => {
-  it("keeps app Home, links to the WordPress site, and nests calculator tabs", () => {
+  it("matches the WordPress top menu and nests calculator tabs", () => {
     const keys = collectMenuLabelKeys();
-    expect(keys).toContain("nav.home");
-    expect(keys).toContain("nav.website");
-    expect(keys).toContain("nav.calculators");
-    expect(keys).toContain("nav.soil");
-    expect(keys).toContain("nav.brix");
-    expect(keys).toContain("nav.foliar");
+    expect(keys).toEqual([
+      "nav.home",
+      "nav.about",
+      "nav.calculators",
+      "nav.soil",
+      "nav.brix",
+      "nav.foliar",
+      "nav.faq",
+      "nav.contact",
+    ]);
+
+    expect(siteMenu.find((item) => item.labelKey === "nav.home")?.href).toBe(
+      "https://highbrixcalc.com/",
+    );
 
     const calculators = siteMenu.find((item) => item.labelKey === "nav.calculators");
+    expect(calculators?.href).toBe("/");
     expect(calculators?.children?.map((child) => child.href)).toEqual([
       "/soil",
       "/brix",
@@ -32,11 +41,12 @@ describe("siteMenu", () => {
     }
   });
 
-  it("marks calculator parents active on nested routes", () => {
+  it("marks calculator parents active on the home route and nested routes", () => {
     const calculators = siteMenu.find((item) => item.labelKey === "nav.calculators");
     expect(calculators).toBeTruthy();
+    expect(menuItemIsActive(calculators!, "/")).toBe(true);
     expect(menuItemIsActive(calculators!, "/soil")).toBe(true);
-    expect(menuItemIsActive(calculators!, "/")).toBe(false);
+    expect(menuItemIsActive(calculators!, "/about")).toBe(false);
     expect(isExternalHref("https://highbrixcalc.com")).toBe(true);
     expect(isExternalHref("/soil")).toBe(false);
   });

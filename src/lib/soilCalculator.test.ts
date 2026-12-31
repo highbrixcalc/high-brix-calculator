@@ -305,7 +305,7 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     expect(epsom!.followUpLbsPerAcre).toBe(0);
     expect(epsom!.product).toMatch(/Epsom/i);
     expect(epsom!.reason).toBe(
-      "Mg deficit 288 lbs/acre. Do not attempt to fill this with Epsom salts — Reams' approach is to balance Ca and P first and re-test. If Mg is still low after Ca and P are on target, apply up to 200 lbs/acre of Epsom salts per season and re-test.",
+      "Ca and P are on target — apply up to 200 lbs/acre of Epsom salts this season and re-test. Do not try to fill the full 288 lbs/acre Mg deficit at once; Reams' approach is to correct Mg gradually and re-test once Ca, P, and biology stabilize.",
     );
     expect(epsom!.reason).not.toMatch(/4336|2938|later seasons/i);
     expect(result.warnings.some((w) => w.code === "epsom_salts_cap")).toBe(true);
@@ -395,8 +395,9 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     expect(cn!.product).toMatch(/Nitrato de calcio \(15\.5-0-0\)/);
     expect(cn!.reason).toMatch(/reproductiva|fructificación/i);
     expect(epsom!.product).toMatch(/Sal de Epsom/i);
-    expect(epsom!.reason).toMatch(/Déficit de Mg 288 lbs\/acre/);
+    expect(epsom!.reason).toMatch(/Ca y P están en objetivo/);
     expect(epsom!.reason).toMatch(/hasta 200 lbs\/acre/);
+    expect(epsom!.reason).toMatch(/déficit completo de 288 lbs\/acre de Mg/);
     expect(epsom!.reason).not.toMatch(/restantes/);
     expect(
       es.warnings.find((w) => w.code === "mg_overemphasized")!.message,
@@ -452,7 +453,7 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     expect(epsom!.thisSeasonLbsPerAcre).toBe(200);
     expect(epsom!.followUpLbsPerAcre).toBe(0);
     expect(epsom!.reason).toBe(
-      "Mg deficit 425 lbs/acre. Do not attempt to fill this with Epsom salts — Reams' approach is to balance Ca and P first and re-test. If Mg is still low after Ca and P are on target, apply up to 200 lbs/acre of Epsom salts per season and re-test.",
+      "Ca and P are on target — apply up to 200 lbs/acre of Epsom salts this season and re-test. Do not try to fill the full 425 lbs/acre Mg deficit at once; Reams' approach is to correct Mg gradually and re-test once Ca, P, and biology stabilize.",
     );
     expect(epsom!.reason).not.toMatch(/4136|4336/);
     const cap = result.warnings.find((w) => w.code === "epsom_salts_cap");

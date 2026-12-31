@@ -822,7 +822,7 @@ export const translations = {
           ammoniumSulfate:
             "Supply {deficit} lbs/acre NH₄ deficit with ammonium sulfate (≈{pct}% N). Cap {cap} lbs/acre per application. NH₄⁺ (cation) drives vegetative/leaf/stem growth.",
           epsomSalts:
-            "Mg deficit {deficit} lbs/acre. Do not attempt to fill this with Epsom salts — Reams' approach is to balance Ca and P first and re-test. If Mg is still low after Ca and P are on target, apply up to {cap} lbs/acre of Epsom salts per season and re-test.",
+            "Ca and P are on target — apply up to {cap} lbs/acre of Epsom salts this season and re-test. Do not try to fill the full {deficit} lbs/acre Mg deficit at once; Reams' approach is to correct Mg gradually and re-test once Ca, P, and biology stabilize.",
           unmeasuredSoluble:
             "{reason} Rate reduced 50% because ERGS was not measured.",
         },
@@ -1670,7 +1670,7 @@ export const translations = {
           ammoniumSulfate:
             "Cubrir déficit de {deficit} lbs/acre de NH₄ con sulfato de amonio (≈{pct}% N). Tope {cap} lbs/acre por aplicación. El NH₄⁺ (catión) impulsa el crecimiento vegetativo de hojas/tallos.",
           epsomSalts:
-            "Déficit de Mg {deficit} lbs/acre. No intentes cubrirlo con sales de Epsom — el enfoque de Reams es equilibrar Ca y P primero y volver a analizar. Si el Mg sigue bajo después de que Ca y P estén en objetivo, aplica hasta {cap} lbs/acre de sales de Epsom por temporada y vuelve a analizar.",
+            "Ca y P están en objetivo — aplica hasta {cap} lbs/acre de sales de Epsom esta temporada y vuelve a analizar. No intentes cubrir de una vez el déficit completo de {deficit} lbs/acre de Mg; el enfoque de Reams es corregir el Mg de forma gradual y volver a analizar cuando Ca, P y la biología se estabilicen.",
           unmeasuredSoluble:
             "{reason} Dosis reducida 50% porque ERGS no fue medido.",
         },

@@ -536,6 +536,8 @@ export const translations = {
         magnesium: "Magnesium",
         phosphate: "Phosphate P₂O₅",
         potash: "Potash K₂O",
+        phosphorusElemental: "Phosphorus (P, elemental)",
+        potassiumElemental: "Potassium (K, elemental)",
         nitrate: "Nitrate NO₃",
         ammonium: "Ammonium NH₄",
         ergsUmhos: "ERGS (µmhos)",
@@ -613,6 +615,10 @@ export const translations = {
         ergsElevated: "elevated",
         ergsSaltToxicity: "salt toxicity",
         targetPk: "Target P:K",
+        pkRatioOxide: "P₂O₅:K₂O (oxide)",
+        pkRatioElemental: "P:K (elemental)",
+        targetPkOxide: "Target P₂O₅:K₂O (oxide)",
+        targetPkElemental: "Target P:K (elemental)",
         no3Nh4: "NO₃:NH₄",
         targetNo3Nh4: "Target 1:1",
         deficits: "Deficits (lbs/acre)",
@@ -739,6 +745,10 @@ export const translations = {
           rowCropFramework: "row crop 2:1",
           foragePk: "4:1 forage",
           rowCropPk: "2:1 row crop",
+          forageFrameworkElemental: "forage 2:1",
+          rowCropFrameworkElemental: "row crop 1:1",
+          foragePkElemental: "2:1 forage",
+          rowCropPkElemental: "1:1 row crop",
         },
         warn: {
           extractionUnsupported:
@@ -783,6 +793,10 @@ export const translations = {
             "P₂O₅:K₂O ratio is {ratio}:1 — below the {target}:1 {crop} target. Favor phosphate before potash.",
           pkRatioLowExcessK:
             "P₂O₅:K₂O ratio is {ratio}:1 — below target. Phosphorus is adequate but Potassium is excessive. Do not add phosphate; reduce potassium inputs.",
+          pkRatioLowFavorPElemental:
+            "P:K ratio is {ratio}:1 — below the {target}:1 {crop} target. Favor phosphate before potash.",
+          pkRatioLowExcessKElemental:
+            "P:K ratio is {ratio}:1 — below target. Phosphorus is adequate but Potassium is excessive. Do not add phosphate; reduce potassium inputs.",
           caMgTight:
             "Ca:Mg is {ratio}:1, below the {ideal}:1 target. Magnesium amendments (Epsom salt) are withheld. Raise calcium with high-calcium lime or gypsum to widen the ratio.",
         },
@@ -1374,6 +1388,8 @@ export const translations = {
         magnesium: "Magnesio",
         phosphate: "Fosfato P₂O₅",
         potash: "Potasio K₂O",
+        phosphorusElemental: "Fósforo (P, elemental)",
+        potassiumElemental: "Potasio (K, elemental)",
         nitrate: "Nitrato NO₃",
         ammonium: "Amonio NH₄",
         ergsUmhos: "ERGS (µmhos)",
@@ -1452,6 +1468,10 @@ export const translations = {
         ergsElevated: "elevado",
         ergsSaltToxicity: "toxicidad por sales",
         targetPk: "Objetivo P:K",
+        pkRatioOxide: "P₂O₅:K₂O (óxido)",
+        pkRatioElemental: "P:K (elemental)",
+        targetPkOxide: "Objetivo P₂O₅:K₂O (óxido)",
+        targetPkElemental: "Objetivo P:K (elemental)",
         no3Nh4: "NO₃:NH₄",
         targetNo3Nh4: "Objetivo 1:1",
         deficits: "Déficits (lbs/acre)",
@@ -1579,6 +1599,10 @@ export const translations = {
           rowCropFramework: "cultivo en hilera 2:1",
           foragePk: "forraje 4:1",
           rowCropPk: "cultivo en hilera 2:1",
+          forageFrameworkElemental: "forraje 2:1",
+          rowCropFrameworkElemental: "cultivo en hilera 1:1",
+          foragePkElemental: "forraje 2:1",
+          rowCropPkElemental: "cultivo en hilera 1:1",
         },
         warn: {
           extractionUnsupported:
@@ -1623,6 +1647,10 @@ export const translations = {
             "La proporción P₂O₅:K₂O es {ratio}:1 — bajo el objetivo {target}:1 de {crop}. Favorece el fosfato antes que el potasio.",
           pkRatioLowExcessK:
             "La proporción P₂O₅:K₂O es {ratio}:1 — bajo el objetivo. El fósforo es adecuado pero el potasio es excesivo. No agregues fosfato; reduce los aportes de potasio.",
+          pkRatioLowFavorPElemental:
+            "La proporción P:K es {ratio}:1 — bajo el objetivo {target}:1 de {crop}. Favorece el fosfato antes que el potasio.",
+          pkRatioLowExcessKElemental:
+            "La proporción P:K es {ratio}:1 — bajo el objetivo. El fósforo es adecuado pero el potasio es excesivo. No agregues fosfato; reduce los aportes de potasio.",
           caMgTight:
             "Ca:Mg es {ratio}:1, bajo el objetivo {ideal}:1. Se retienen las enmiendas de magnesio (sal de Epsom). Eleva el calcio con caliza de alto calcio o yeso para ampliar la relación.",
         },

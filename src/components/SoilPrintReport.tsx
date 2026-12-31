@@ -15,7 +15,14 @@ import {
   type SoilBalanceResult,
   type SoilTestInput,
 } from "@/lib/soilCalculator";
-import { formatNo3ToNh4Ratio } from "@/lib/soilRatioDisplay";
+import {
+  displayPkBasisCopy,
+  displayPkRatioAlert,
+  formatNo3ToNh4Ratio,
+  pkRatioLabelKey,
+  pkTargetLabelKey,
+  toDisplayPToK,
+} from "@/lib/soilRatioDisplay";
 
 type InputMode = "lab" | "diy";
 type Translate = (key: string) => string;
@@ -334,11 +341,11 @@ export function SoilPrintReport({
               <td>{result.ratios.caToMg ?? "—"}:1</td>
             </tr>
             <tr>
-              <th>P:K</th>
-              <td>{result.ratios.pToK ?? "—"}:1</td>
+              <th>{t(pkRatioLabelKey(displayForm))}</th>
+              <td>{toDisplayPToK(result.ratios.pToK, displayForm) ?? "—"}:1</td>
             </tr>
             <tr>
-              <th>{t("soil.result.targetPk")}</th>
+              <th>{t(pkTargetLabelKey(displayForm))}</th>
               <td>{printedTargetPToK}:1</td>
             </tr>
             <tr>
@@ -467,7 +474,14 @@ export function SoilPrintReport({
                     </p>
                   ) : null}
                   {epsomRemaining ? <p>{epsomRemaining}</p> : null}
-                  <p>{amendment.reason}</p>
+                  <p>
+                    {displayPkBasisCopy(
+                      amendment.reason,
+                      displayForm,
+                      input.cropType,
+                      t,
+                    )}
+                  </p>
                 </article>
               );
             })}
@@ -502,7 +516,21 @@ export function SoilPrintReport({
         <ol className="print-alerts">
           {result.warnings.map((warning) => (
             <li key={warning.code + warning.message.slice(0, 24)}>
-              {t(`soil.severity.${warning.severity}`)}: {warning.message}
+              {t(`soil.severity.${warning.severity}`)}:{" "}
+              {displayPkBasisCopy(
+                displayPkRatioAlert({
+                  code: warning.code,
+                  oxideMessage: warning.message,
+                  pkReportingForm: displayForm,
+                  oxidePToK: result.ratios.pToK,
+                  phosphateDeficit: result.deficitsLbsPerAcre.phosphateP2o5,
+                  cropType: input.cropType,
+                  t,
+                }),
+                displayForm,
+                input.cropType,
+                t,
+              )}
             </li>
           ))}
         </ol>

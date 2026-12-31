@@ -64,7 +64,7 @@ WordPress stays on highbrixcalc.com (main domain).
 - src/lib/i18n/translations.ts — all EN/ES strings grouped by section (nav, home, soil, brix, foliar).
 - src/lib/i18n/LanguageContext.tsx — language state + t(), hydration-safe.
 - SoilPrintReport.tsx / Foliar print report — print-only report views.
-- docs/ — RBTI_Rules.md, rbti-ideals.md, phase-2-agronomic-safety.md, roadmap-ideas.md, critical-mineral-ratios.md, validation-notes.md, reference/.
+- docs/ — rbti-rules.md, rbti-ideals.md, phase-2-agronomic-safety.md, roadmap-ideas.md, critical-mineral-ratios.md, validation-notes.md, reference/.
 - AGENTS.md — project rules for AI agents (i18n rule).
 
 ## How to work on this repo (for a new chat)

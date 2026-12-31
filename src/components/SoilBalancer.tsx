@@ -37,7 +37,15 @@ import {
   type SoilBalanceResult,
   type SoilTestInput,
 } from "@/lib/soilCalculator";
-import { formatNo3ToNh4Ratio } from "@/lib/soilRatioDisplay";
+import {
+  displayPkRatioAlert,
+  formatNo3ToNh4Ratio,
+  labPhosphateLabelKey,
+  labPotashLabelKey,
+  pkRatioLabelKey,
+  pkTargetLabelKey,
+  toDisplayPToK,
+} from "@/lib/soilRatioDisplay";
 import {
   clearActiveSoilPh,
   rememberActiveSoilPh,
@@ -423,10 +431,12 @@ function WhatIfSimulator({
   baseInputs,
   amendments,
   outputUnit,
+  pkReportingForm,
 }: {
   baseInputs: SoilTestInput;
   amendments: AmendmentRecommendation[];
   outputUnit: OutputUnit;
+  pkReportingForm: PkReportingForm;
 }) {
   const { t } = useLanguage();
   const sliders = whatIfSlidersFromAmendments(amendments);
@@ -508,9 +518,9 @@ function WhatIfSimulator({
             afterLabel={t("soil.whatIf.afterAmendment")}
           />
           <WhatIfRatioBox
-            name="P:K"
-            current={current.pToK}
-            after={projected.pToK}
+            name={t(pkRatioLabelKey(pkReportingForm))}
+            current={toDisplayPToK(current.pToK, pkReportingForm)}
+            after={toDisplayPToK(projected.pToK, pkReportingForm)}
             currentLabel={t("soil.whatIf.current")}
             afterLabel={t("soil.whatIf.afterAmendment")}
           />
@@ -855,8 +865,8 @@ export function SoilBalancer() {
                   ["pH", t("soil.form.pH")],
                   ["calcium", t("soil.form.calcium")],
                   ["magnesium", t("soil.form.magnesium")],
-                  ["phosphateP2o5", t("soil.form.phosphate")],
-                  ["potashK2o", t("soil.form.potash")],
+                  ["phosphateP2o5", t(labPhosphateLabelKey(pkReportingForm))],
+                  ["potashK2o", t(labPotashLabelKey(pkReportingForm))],
                   ["nitrateNo3", t("soil.form.nitrate")],
                   ["ammoniumNh4", t("soil.form.ammonium")],
                   ["ergs", t("soil.form.ergsUmhos")],
@@ -1266,13 +1276,17 @@ export function SoilBalancer() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[var(--ink-muted)]">P:K</dt>
+                <dt className="text-[var(--ink-muted)]">
+                  {t(pkRatioLabelKey(displayedPkForm))}
+                </dt>
                 <dd className="text-lg font-semibold">
-                  {result.ratios.pToK ?? "—"}:1
+                  {toDisplayPToK(result.ratios.pToK, displayedPkForm) ?? "—"}:1
                 </dd>
               </div>
               <div>
-                <dt className="text-[var(--ink-muted)]">{t("soil.result.targetPk")}</dt>
+                <dt className="text-[var(--ink-muted)]">
+                  {t(pkTargetLabelKey(displayedPkForm))}
+                </dt>
                 <dd className="text-lg font-semibold">
                   {displayedTargetPToK}:1
                 </dd>
@@ -1425,6 +1439,7 @@ export function SoilBalancer() {
             baseInputs={engineInput}
             amendments={result.amendments}
             outputUnit={outputUnit}
+            pkReportingForm={displayedPkForm}
           />
 
           {(result.traceAmendments && result.traceAmendments.length > 0) ||
@@ -1490,7 +1505,17 @@ export function SoilBalancer() {
                   >
                     {t(`soil.severity.${w.severity}`)}
                   </span>
-                  <span className="text-[var(--ink-muted)]">{w.message}</span>
+                  <span className="text-[var(--ink-muted)]">
+                    {displayPkRatioAlert({
+                      code: w.code,
+                      oxideMessage: w.message,
+                      pkReportingForm: displayedPkForm,
+                      oxidePToK: result.ratios.pToK,
+                      phosphateDeficit: result.deficitsLbsPerAcre.phosphateP2o5,
+                      cropType: engineInput.cropType,
+                      t,
+                    })}
+                  </span>
                 </li>
               ))}
             </ul>

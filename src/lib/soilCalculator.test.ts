@@ -299,13 +299,17 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     const epsom = result.amendments.find((a) => a.productId === "epsomSalts");
     expect(epsom).toBeDefined();
     const fullEpsom = 288 / 0.098;
-    const seasonCap = 435.6 * 2;
+    const seasonCap = 200;
     expect(epsom!.lbsPerAcre).toBeCloseTo(fullEpsom, 0);
     expect(epsom!.thisSeasonLbsPerAcre).toBe(seasonCap);
     expect(epsom!.followUpLbsPerAcre).toBeCloseTo(fullEpsom - seasonCap, 0);
     expect(epsom!.product).toMatch(/Epsom/i);
     expect(epsom!.reason).toMatch(/7:1|Mg deficit/i);
+    expect(epsom!.reason).toMatch(/later seasons/i);
     expect(result.warnings.some((w) => w.code === "epsom_salts_cap")).toBe(true);
+    expect(
+      result.warnings.find((w) => w.code === "epsom_salts_cap")!.message,
+    ).toContain("200");
 
     const cn = result.amendments.find((a) => a.productId === "calciumNitrate");
     expect(cn).toBeDefined();
@@ -327,24 +331,46 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     ).toBe(false);
   });
 
-  it("suppresses Epsom when Ca < 2000 would flip Ca:Mg below 6.5", () => {
+  it("defers Epsom when Ca is below target even if Ca:Mg is wide", () => {
     const result = calculateSoilBalance(
       baseInput({
         calcium: 1500,
         magnesium: 150,
-        // ratio 10:1 wide, but Ca low — raising Mg to 428 would collapse ratio
         phosphateP2o5: 400,
         potashK2o: 200,
       }),
     );
     expect(result.ratios.caToMg).toBe(10);
     expect(result.targetsLbsPerAcre.magnesium).toBe(428);
+    expect(result.deficitsLbsPerAcre.calcium).toBeGreaterThan(0);
     expect(result.deficitsLbsPerAcre.magnesium).toBe(278);
+    expect(
+      result.amendments.some((a) => a.productId === "epsomSalts"),
+    ).toBe(false);
+    expect(
+      result.warnings.some((w) => w.code === "mg_deferred_ca_p"),
+    ).toBe(true);
+    expect(
+      result.warnings.find((w) => w.code === "mg_deferred_ca_p")!.message,
+    ).toBe("Reams principle — balance Ca and P first; Mg availability follows.");
+  });
+
+  it("keeps the low-Ca Epsom ratio cap when Ca and P deficits are already zero", () => {
+    const result = calculateSoilBalance(
+      baseInput({
+        calcium: 1500,
+        magnesium: 150,
+        calciumTarget: 1500,
+        phosphateP2o5: 400,
+        potashK2o: 200,
+      }),
+    );
+    expect(result.deficitsLbsPerAcre.calcium).toBe(0);
+    expect(result.deficitsLbsPerAcre.phosphateP2o5).toBe(0);
     const maxMg = 1500 / 6.5;
     const maxAdd = maxMg - 150;
     expect(maxAdd).toBeGreaterThan(0);
     const epsom = result.amendments.find((a) => a.productId === "epsomSalts");
-    // Capped so projected ratio stays ≥ 6.5
     expect(epsom).toBeDefined();
     expect(epsom!.lbsPerAcre).toBeCloseTo(maxAdd / 0.098, 0);
     expect(
@@ -368,6 +394,67 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     expect(cn!.reason).toMatch(/reproductiva|fructificación/i);
     expect(epsom!.product).toMatch(/Sal de Epsom/i);
     expect(epsom!.reason).toMatch(/déficit de Mg|Ca:Mg/i);
+    expect(
+      es.warnings.find((w) => w.code === "mg_overemphasized")!.message,
+    ).toMatch(/sobreenfatizarse/);
+  });
+
+  it("defers Mg when Ca 4046 is met but P2O5 363 is short", () => {
+    const result = calculateSoilBalance(
+      baseInput({
+        pH: 6.7,
+        calcium: 4046,
+        magnesium: 145,
+        phosphateP2o5: 363,
+      }),
+    );
+    expect(result.deficitsLbsPerAcre.calcium).toBe(0);
+    expect(result.deficitsLbsPerAcre.phosphateP2o5).toBe(37);
+    expect(result.targetsLbsPerAcre.magnesium).toBe(570);
+    expect(result.deficitsLbsPerAcre.magnesium).toBe(425);
+    expect(
+      result.amendments.some((a) => a.productId === "epsomSalts"),
+    ).toBe(false);
+    expect(
+      result.warnings.find((w) => w.code === "mg_deferred_ca_p")!.message,
+    ).toBe("Reams principle — balance Ca and P first; Mg availability follows.");
+    expect(
+      result.warnings.find((w) => w.code === "mg_overemphasized")!.message,
+    ).toBe(
+      "Mg is often over-emphasized; excess Mg interferes with N and compacts soil; balance Ca/P/biology first.",
+    );
+    expect(result.dolomiticLimeAllowed).toBe(false);
+    expect(
+      result.warnings.some((w) => w.code === "dolomitic_lime_forbidden"),
+    ).toBe(false);
+  });
+
+  it("caps Epsom at 200 lbs/acre and carries the remainder when Ca and P are met", () => {
+    const result = calculateSoilBalance(
+      baseInput({
+        pH: 6.7,
+        calcium: 4046,
+        magnesium: 145,
+        phosphateP2o5: 400,
+      }),
+    );
+    expect(result.deficitsLbsPerAcre.calcium).toBe(0);
+    expect(result.deficitsLbsPerAcre.phosphateP2o5).toBe(0);
+    expect(result.deficitsLbsPerAcre.magnesium).toBe(425);
+    const epsom = result.amendments.find((a) => a.productId === "epsomSalts");
+    const fullEpsom = 425 / 0.098;
+    expect(epsom).toBeDefined();
+    expect(epsom!.lbsPerAcre).toBeCloseTo(fullEpsom, 1);
+    expect(epsom!.thisSeasonLbsPerAcre).toBe(200);
+    expect(epsom!.followUpLbsPerAcre).toBeCloseTo(fullEpsom - 200, 1);
+    expect(epsom!.reason).toMatch(/later seasons/i);
+    const cap = result.warnings.find((w) => w.code === "epsom_salts_cap");
+    expect(cap).toBeDefined();
+    expect(cap!.message).toContain("200");
+    expect(cap!.message).toMatch(/later seasons/i);
+    expect(
+      result.warnings.some((w) => w.code === "mg_deferred_ca_p"),
+    ).toBe(false);
   });
 });
 
@@ -490,7 +577,7 @@ describe("sample case: P adequate and K excessive", () => {
 });
 
 describe("dynamic Ca:Mg and P:K targets", () => {
-  it("sets target Mg to 500 when Ca is 3500 and recommends Epsom when Ca:Mg is wide", () => {
+  it("sets target Mg to 500 when Ca is 3500 and defers Epsom while Ca is short", () => {
     expect(magnesiumTarget(3500)).toBe(500);
 
     const result = calculateSoilBalance(
@@ -511,6 +598,9 @@ describe("dynamic Ca:Mg and P:K targets", () => {
     ).toBe(true);
     expect(
       result.amendments.some((a) => a.productId === "epsomSalts"),
+    ).toBe(false);
+    expect(
+      result.warnings.some((w) => w.code === "mg_deferred_ca_p"),
     ).toBe(true);
   });
 
@@ -1283,7 +1373,7 @@ describe("soil engine Spanish messages", () => {
 });
 
 describe("Stage 1: cap dynamic targets at RBTI levels", () => {
-  it("matches Diane Morgan row-crop case with Mg/P caps, SRP season split, and Epsom 2× app cap", () => {
+  it("matches Diane Morgan row-crop case with Mg/P caps and defers Epsom while P is short", () => {
     const result = calculateSoilBalance(
       baseInput({
         extraction: "morgan",
@@ -1329,21 +1419,16 @@ describe("Stage 1: cap dynamic targets at RBTI levels", () => {
     expect(as!.reason).toMatch(/71\.4/);
 
     const epsom = result.amendments.find((a) => a.productId === "epsomSalts");
-    expect(epsom).toBeDefined();
-    const fullEpsom = 273 / 0.098;
-    const seasonCap = 435.6 * 2;
-    expect(epsom!.lbsPerAcre).toBeCloseTo(fullEpsom, 1);
-    expect(epsom!.thisSeasonLbsPerAcre).toBe(seasonCap);
-    // Diane: remainder ~1915 next season (2785.7 − 871.2 = 1914.5)
-    expect(epsom!.followUpLbsPerAcre).toBeCloseTo(fullEpsom - seasonCap, 1);
-    expect(epsom!.followUpLbsPerAcre).toBeCloseTo(1914.5, 1);
-    expect(epsom!.reason).toContain("2");
-    expect(epsom!.reason).toMatch(/next season/i);
-
-    const epsomCap = result.warnings.find((w) => w.code === "epsom_salts_cap");
-    expect(epsomCap).toBeDefined();
-    expect(epsomCap!.message).toContain("871.2");
-    expect(epsomCap!.message).toContain("10");
+    expect(epsom).toBeUndefined();
+    expect(
+      result.warnings.some((w) => w.code === "mg_deferred_ca_p"),
+    ).toBe(true);
+    expect(
+      result.warnings.find((w) => w.code === "mg_deferred_ca_p")!.message,
+    ).toBe("Reams principle — balance Ca and P first; Mg availability follows.");
+    expect(result.warnings.some((w) => w.code === "epsom_salts_cap")).toBe(
+      false,
+    );
 
     expect(result.dolomiticLimeAllowed).toBe(false);
     expect(

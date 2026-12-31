@@ -784,7 +784,11 @@ export const translations = {
           softRockCap:
             "Soft rock phosphate exceeds the {cap} lbs/acre per-season cap. Apply the listed amount this season; spread the remainder over subsequent seasons.",
           epsomCap:
-            "Epsom salts capped at {capAcre} lbs/acre per season ({capGarden} lbs/1,000 sq ft per application). Apply the listed amount this season in capped doses; carry the remainder to next season.",
+            "Epsom salts capped at {capAcre} lbs/acre per season. Apply the listed amount this season; carry the remainder to later seasons.",
+          mgDeferredCaP:
+            "Reams principle — balance Ca and P first; Mg availability follows.",
+          mgOveremphasized:
+            "Mg is often over-emphasized; excess Mg interferes with N and compacts soil; balance Ca/P/biology first.",
           epsomSuppressedLowCa:
             "Calcium is below 2,000 lbs/acre. Epsom salts are withheld so Ca:Mg would not fall below {warn}:1 — raise calcium first.",
           epsomCappedLowCa:
@@ -806,7 +810,7 @@ export const translations = {
           applicationFollowUp:
             "Apply {cap} lbs/acre per application; apply the remaining {followUp} lbs/acre as follow-up application(s), respecting the {cap} lbs/acre per-application cap.",
           epsomFollowUp:
-            "Apply {thisSeason} lbs/acre this season as {applications} applications of max {perAppGarden} lbs/1,000 sq ft; carry the remaining {followUp} lbs/acre to next season.",
+            "Apply {thisSeason} lbs/acre this season (cap {cap} lbs/acre per season); carry the remaining {followUp} lbs/acre to later seasons.",
         },
         reason: {
           softRock:
@@ -1638,7 +1642,11 @@ export const translations = {
           softRockCap:
             "El fosfato de roca suave excede el límite de {cap} lbs/acre por temporada. Aplique la cantidad indicada esta temporada; distribuya el resto en temporadas posteriores.",
           epsomCap:
-            "Sales de Epsom limitadas a {capAcre} lbs/acre por temporada ({capGarden} lbs/1,000 pies cuadrados por aplicación). Aplique la cantidad indicada esta temporada en dosis limitadas; lleve el resto a la próxima temporada.",
+            "Sales de Epsom limitadas a {capAcre} lbs/acre por temporada. Aplique la cantidad indicada esta temporada; lleve el resto a temporadas posteriores.",
+          mgDeferredCaP:
+            "Principio Reams — equilibra Ca y P primero; la disponibilidad de Mg sigue.",
+          mgOveremphasized:
+            "El Mg suele sobreenfatizarse; el exceso de Mg interfiere con el N y compacta el suelo; equilibra Ca/P/biología primero.",
           epsomSuppressedLowCa:
             "El calcio está bajo 2,000 lbs/acre. Se retienen las sales de Epsom para que Ca:Mg no caiga bajo {warn}:1 — eleva el calcio primero.",
           epsomCappedLowCa:
@@ -1660,7 +1668,7 @@ export const translations = {
           applicationFollowUp:
             "Aplique {cap} lbs/acre por aplicación; aplique los {followUp} lbs/acre restantes como aplicación(es) de seguimiento, respetando el límite de {cap} lbs/acre por aplicación.",
           epsomFollowUp:
-            "Aplique {thisSeason} lbs/acre esta temporada como {applications} aplicaciones de máximo {perAppGarden} lbs/1,000 pies cuadrados; lleve los {followUp} lbs/acre restantes a la próxima temporada.",
+            "Aplique {thisSeason} lbs/acre esta temporada (límite {cap} lbs/acre por temporada); lleve los {followUp} lbs/acre restantes a temporadas posteriores.",
         },
         reason: {
           softRock:

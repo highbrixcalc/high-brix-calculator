@@ -283,10 +283,8 @@ export const LBS_ACRE_TO_KG_HA = 1.12085;
 /** Max Epsom salts per application in lbs/acre (10 lbs/1,000 sq ft). */
 export const EPSOM_SALTS_APPLICATION_CAP =
   EPSOM_SALTS_CAP_LBS_PER_1000_SQFT * LBS_ACRE_TO_1000_SQFT;
-/** Max Epsom salts applications per season (Stage 1 seasonal split). */
-export const EPSOM_SALTS_SEASON_APPLICATIONS = 2;
-export const EPSOM_SALTS_SEASON_CAP =
-  EPSOM_SALTS_APPLICATION_CAP * EPSOM_SALTS_SEASON_APPLICATIONS;
+/** Max Epsom salts per season (lbs/acre). */
+export const EPSOM_SALTS_SEASON_CAP = 200;
 export const INSECT_IMMUNITY_BRIX = 12;
 
 /**
@@ -743,11 +741,6 @@ function followUpSeasons(followUpLbs: number, cap: number): number {
   return Math.ceil(followUpLbs / cap);
 }
 
-function applicationCount(thisSeasonLbs: number, perAppCap: number): number {
-  if (thisSeasonLbs <= 0 || perAppCap <= 0) return 0;
-  return Math.ceil(thisSeasonLbs / perAppCap);
-}
-
 function isEnteredTrace(value: number | null | undefined): value is number {
   return value !== null && value !== undefined && Number.isFinite(value);
 }
@@ -957,6 +950,12 @@ export function calculateSoilBalance(
     code: "no_muriate",
     severity: "info",
     message: soilEngineMsg(lang, "soil.engine.warn.noMuriate"),
+  });
+
+  warnings.push({
+    code: "mg_overemphasized",
+    severity: "warning",
+    message: soilEngineMsg(lang, "soil.engine.warn.mgOveremphasized"),
   });
 
   // Deficits (floored at 0). Nitrate and ammonium stay independent at input;
@@ -1332,10 +1331,18 @@ export function calculateSoilBalance(
     });
   }
 
-  // Epsom salts when Mg is below the dynamic target and Ca:Mg is wide (> 7).
+  // Epsom salts when Mg is below the dynamic target and Ca:Mg is wide (> 7),
+  // and only after calcium and phosphate deficits are both zero.
   // Ca < 2000: cap or suppress so projected Ca:Mg stays ≥ ~6.5 — prefer Ca first.
   // Deficit row still shows the full shortfall to the dynamic target.
-  if (magnesiumDeficit > 0 && !haltSoluble) {
+  const mgDeferredForCaOrP = calciumDeficit > 0 || phosphateDeficit > 0;
+  if (magnesiumDeficit > 0 && mgDeferredForCaOrP) {
+    warnings.push({
+      code: "mg_deferred_ca_p",
+      severity: "warning",
+      message: soilEngineMsg(lang, "soil.engine.warn.mgDeferredCaP"),
+    });
+  } else if (magnesiumDeficit > 0 && !haltSoluble) {
     let mgToSupply = magnesiumDeficit;
     if (calcium < CA_MIN) {
       const maxMgForRatio = calcium / CA_MG_RATIO_WARN;
@@ -1364,27 +1371,16 @@ export function calculateSoilBalance(
       const epsomLbs = (mgToSupply / EPSOM_SALTS_MG) * solubleFactor;
       const split = splitSeasonCap(epsomLbs, EPSOM_SALTS_SEASON_CAP);
       let epsomReason = soilEngineMsg(lang, "soil.engine.reason.epsomSalts", {
-        deficit: String(round1(mgToSupply)),
-        pct: String(EPSOM_SALTS_MG * 100),
-        ideal: String(CA_MG_RATIO_IDEAL),
+        deficit: String(round1(magnesiumDeficit)),
+        cap: String(round1(EPSOM_SALTS_SEASON_CAP)),
       });
       epsomReason = unmeasuredSolubleReason(epsomReason, input.ergs, lang);
-      if (split.followUp > 0) {
-        epsomReason = `${epsomReason} ${soilEngineMsg(lang, "soil.engine.split.epsomFollowUp", {
-          thisSeason: String(round1(split.thisSeason)),
-          applications: String(
-            applicationCount(split.thisSeason, EPSOM_SALTS_APPLICATION_CAP),
-          ),
-          perAppGarden: String(EPSOM_SALTS_CAP_LBS_PER_1000_SQFT),
-          followUp: String(round1(split.followUp)),
-        })}`;
-      }
       amendments.push({
         productId: "epsomSalts",
         product: localizedProduct(lang, "epsomSalts"),
         lbsPerAcre: round1(epsomLbs),
         thisSeasonLbsPerAcre: round1(split.thisSeason),
-        followUpLbsPerAcre: round1(split.followUp),
+        followUpLbsPerAcre: 0,
         reason: epsomReason,
       });
       if (epsomLbs > EPSOM_SALTS_SEASON_CAP) {
@@ -1393,7 +1389,6 @@ export function calculateSoilBalance(
           severity: "warning",
           message: soilEngineMsg(lang, "soil.engine.warn.epsomCap", {
             capAcre: String(round1(EPSOM_SALTS_SEASON_CAP)),
-            capGarden: String(EPSOM_SALTS_CAP_LBS_PER_1000_SQFT),
           }),
         });
       }

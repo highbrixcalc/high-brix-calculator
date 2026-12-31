@@ -4,10 +4,7 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { SoilPageIntro } from "@/components/SoilPageIntro";
-import {
-  formatEpsomRemainingBalance,
-  SoilPrintReport,
-} from "@/components/SoilPrintReport";
+import { SoilPrintReport } from "@/components/SoilPrintReport";
 import {
   convertLbsPerAcreToDiyNutrient,
   formatDiyNutrientFieldValue,
@@ -1390,15 +1387,6 @@ export function SoilBalancer() {
                       ).toFixed(1),
                       followUp: altFollowUp,
                     });
-                    const epsomRemaining =
-                      isEpsom && a.followUpLbsPerAcre > 0
-                        ? formatEpsomRemainingBalance(
-                            a.followUpLbsPerAcre,
-                            outputUnit,
-                            t,
-                            "soil.result",
-                          )
-                        : null;
                     return (
                     <li
                       key={a.product}
@@ -1416,11 +1404,6 @@ export function SoilBalancer() {
                           </div>
                         </div>
                       </div>
-                      {epsomRemaining ? (
-                        <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                          {epsomRemaining}
-                        </p>
-                      ) : null}
                       <p className="mt-1 text-sm text-[var(--ink-muted)]">
                         {displayPkBasisCopy(
                           a.reason,

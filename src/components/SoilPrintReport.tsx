@@ -115,8 +115,9 @@ function formatPrintPrimary(
 }
 
 /**
- * Epsom-only remaining-balance copy. Cap text stays in lbs/1,000 sq ft;
- * amount pair follows recommendation units (imperial template or metric pair).
+ * Epsom-only remaining-balance copy. The per-application dose matches the
+ * 200 lbs/acre season cap (4.6 lbs/1,000 sq ft). Amount pair follows
+ * recommendation units (imperial template or metric pair).
  */
 export function formatEpsomRemainingBalance(
   followUpLbsPerAcre: number,

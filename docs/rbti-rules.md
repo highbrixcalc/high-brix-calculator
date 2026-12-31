@@ -24,6 +24,7 @@
   - Row Crops / Vegetables / Fruits: `200 lbs/acre` max (Strict **2:1 Phosphate-to-Potash ratio** `P2O5 : K2O`).
   - Forages / Pastures / Hay: `100 lbs/acre` max (Strict **4:1 Phosphate-to-Potash ratio** `P2O5 : K2O`).
   - **Muriate of Potash Warning:** Never recommend Potassium Chloride (0-0-60). Recommend Potassium Sulfate (0-0-50) or composted manure/kelp only when Potash is below target.
+  - Rationale: see docs/critical-mineral-ratios.md — vegetables/row crops need P₂O₅ ≥ 2× K₂O; forage/pasture need P₂O₅ ≥ 4× K₂O (≈1:1 and 2:1 as elemental P:K).
 - **Nitrogen (Nitrate NO₃ & Ammonium NH₄):**
   - Ideal target: `40 lbs/acre` Nitrate (`NO3`) and `40 lbs/acre` Ammonium (`NH4`) in a **1:1 ratio**.
 - **ERGS (Energy Released per Gram of Soil - Electrical Conductivity in micromhos):**

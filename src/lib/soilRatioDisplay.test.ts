@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { lookupTranslation, translations } from "@/lib/i18n/translations";
 import {
+  displayPkBasisCopy,
   displayPkRatioAlert,
   formatNo3ToNh4Ratio,
   labPhosphateLabelKey,
@@ -127,6 +128,51 @@ describe("P/K basis display", () => {
       }),
     ).toBe(
       "La proporción P:K es 0.6:1 — bajo el objetivo. El fósforo es adecuado pero el potasio es excesivo. No agregues fosfato; reduce los aportes de potasio.",
+    );
+  });
+
+  it("rewrites amendment and framework P:K targets for the selected basis", () => {
+    const tEn = (key: string) =>
+      lookupTranslation(translations.en, key) ?? key;
+    const tEs = (key: string) =>
+      lookupTranslation(translations.es, key) ?? key;
+    const oxideReason =
+      "Supply 55.4 lbs/acre K₂O toward 2:1 row crop P:K target. Never use muriate of potash.";
+    const oxideBlocksK =
+      "Potash is below the row crop 2:1 P:K framework, but current phosphate cannot support more K₂O without breaking the ratio.";
+
+    expect(
+      displayPkBasisCopy(oxideReason, "oxide", "row_crop", tEn),
+    ).toBe(oxideReason);
+    expect(
+      displayPkBasisCopy(oxideReason, "elemental", "row_crop", tEn),
+    ).toBe(
+      "Supply 55.4 lbs/acre K₂O toward 1:1 row crop P:K target. Never use muriate of potash.",
+    );
+    expect(
+      displayPkBasisCopy(oxideBlocksK, "elemental", "row_crop", tEn),
+    ).toBe(
+      "Potash is below the row crop 1:1 P:K framework, but current phosphate cannot support more K₂O without breaking the ratio.",
+    );
+    expect(
+      displayPkBasisCopy(
+        "Supply 40 lbs/acre K₂O toward 4:1 forage P:K target. Never use muriate of potash.",
+        "elemental",
+        "forage",
+        tEn,
+      ),
+    ).toBe(
+      "Supply 40 lbs/acre K₂O toward 2:1 forage P:K target. Never use muriate of potash.",
+    );
+    expect(
+      displayPkBasisCopy(
+        "Cubrir 55.4 lbs/acre de K₂O hacia el objetivo P:K cultivo en hilera 2:1. Nunca uses muriato de potasio.",
+        "elemental",
+        "row_crop",
+        tEs,
+      ),
+    ).toBe(
+      "Cubrir 55.4 lbs/acre de K₂O hacia el objetivo P:K cultivo en hilera 1:1. Nunca uses muriato de potasio.",
     );
   });
 });

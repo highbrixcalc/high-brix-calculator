@@ -16,6 +16,7 @@ import {
   type SoilTestInput,
 } from "@/lib/soilCalculator";
 import {
+  displayPkBasisCopy,
   displayPkRatioAlert,
   formatNo3ToNh4Ratio,
   pkRatioLabelKey,
@@ -473,7 +474,14 @@ export function SoilPrintReport({
                     </p>
                   ) : null}
                   {epsomRemaining ? <p>{epsomRemaining}</p> : null}
-                  <p>{amendment.reason}</p>
+                  <p>
+                    {displayPkBasisCopy(
+                      amendment.reason,
+                      displayForm,
+                      input.cropType,
+                      t,
+                    )}
+                  </p>
                 </article>
               );
             })}
@@ -509,15 +517,20 @@ export function SoilPrintReport({
           {result.warnings.map((warning) => (
             <li key={warning.code + warning.message.slice(0, 24)}>
               {t(`soil.severity.${warning.severity}`)}:{" "}
-              {displayPkRatioAlert({
-                code: warning.code,
-                oxideMessage: warning.message,
-                pkReportingForm: displayForm,
-                oxidePToK: result.ratios.pToK,
-                phosphateDeficit: result.deficitsLbsPerAcre.phosphateP2o5,
-                cropType: input.cropType,
+              {displayPkBasisCopy(
+                displayPkRatioAlert({
+                  code: warning.code,
+                  oxideMessage: warning.message,
+                  pkReportingForm: displayForm,
+                  oxidePToK: result.ratios.pToK,
+                  phosphateDeficit: result.deficitsLbsPerAcre.phosphateP2o5,
+                  cropType: input.cropType,
+                  t,
+                }),
+                displayForm,
+                input.cropType,
                 t,
-              })}
+              )}
             </li>
           ))}
         </ol>

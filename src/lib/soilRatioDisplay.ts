@@ -125,3 +125,44 @@ export function displayPkRatioAlert(args: {
     ratio,
   });
 }
+
+function cropPkPhraseKeys(cropType: CropType): {
+  oxidePk: string;
+  oxideFramework: string;
+  elementalPk: string;
+  elementalFramework: string;
+} {
+  if (cropType === "forage") {
+    return {
+      oxidePk: "soil.engine.crop.foragePk",
+      oxideFramework: "soil.engine.crop.forageFramework",
+      elementalPk: "soil.engine.crop.foragePkElemental",
+      elementalFramework: "soil.engine.crop.forageFrameworkElemental",
+    };
+  }
+  return {
+    oxidePk: "soil.engine.crop.rowCropPk",
+    oxideFramework: "soil.engine.crop.rowCropFramework",
+    elementalPk: "soil.engine.crop.rowCropPkElemental",
+    elementalFramework: "soil.engine.crop.rowCropFrameworkElemental",
+  };
+}
+
+/**
+ * Rewrite remaining engine P/K target phrases for the selected basis.
+ * Oxide keeps 2:1 / 4:1. Elemental uses 1:1 / 2:1. Math is unchanged.
+ */
+export function displayPkBasisCopy(
+  text: string,
+  pkReportingForm: PkReportingForm,
+  cropType: CropType,
+  t: Translate,
+): string {
+  if (pkReportingForm !== "elemental") {
+    return text;
+  }
+  const keys = cropPkPhraseKeys(cropType);
+  return text
+    .replaceAll(t(keys.oxidePk), t(keys.elementalPk))
+    .replaceAll(t(keys.oxideFramework), t(keys.elementalFramework));
+}

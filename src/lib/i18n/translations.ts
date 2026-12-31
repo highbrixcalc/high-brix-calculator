@@ -745,6 +745,10 @@ export const translations = {
           rowCropFramework: "row crop 2:1",
           foragePk: "4:1 forage",
           rowCropPk: "2:1 row crop",
+          forageFrameworkElemental: "forage 2:1",
+          rowCropFrameworkElemental: "row crop 1:1",
+          foragePkElemental: "2:1 forage",
+          rowCropPkElemental: "1:1 row crop",
         },
         warn: {
           extractionUnsupported:
@@ -1595,6 +1599,10 @@ export const translations = {
           rowCropFramework: "cultivo en hilera 2:1",
           foragePk: "forraje 4:1",
           rowCropPk: "cultivo en hilera 2:1",
+          forageFrameworkElemental: "forraje 2:1",
+          rowCropFrameworkElemental: "cultivo en hilera 1:1",
+          foragePkElemental: "forraje 2:1",
+          rowCropPkElemental: "cultivo en hilera 1:1",
         },
         warn: {
           extractionUnsupported:

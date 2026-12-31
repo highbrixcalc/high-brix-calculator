@@ -38,6 +38,7 @@ import {
   type SoilTestInput,
 } from "@/lib/soilCalculator";
 import {
+  displayPkBasisCopy,
   displayPkRatioAlert,
   formatNo3ToNh4Ratio,
   labPhosphateLabelKey,
@@ -1421,7 +1422,12 @@ export function SoilBalancer() {
                         </p>
                       ) : null}
                       <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                        {a.reason}
+                        {displayPkBasisCopy(
+                          a.reason,
+                          displayedPkForm,
+                          engineInput.cropType,
+                          t,
+                        )}
                       </p>
                     </li>
                     );
@@ -1506,15 +1512,20 @@ export function SoilBalancer() {
                     {t(`soil.severity.${w.severity}`)}
                   </span>
                   <span className="text-[var(--ink-muted)]">
-                    {displayPkRatioAlert({
-                      code: w.code,
-                      oxideMessage: w.message,
-                      pkReportingForm: displayedPkForm,
-                      oxidePToK: result.ratios.pToK,
-                      phosphateDeficit: result.deficitsLbsPerAcre.phosphateP2o5,
-                      cropType: engineInput.cropType,
+                    {displayPkBasisCopy(
+                      displayPkRatioAlert({
+                        code: w.code,
+                        oxideMessage: w.message,
+                        pkReportingForm: displayedPkForm,
+                        oxidePToK: result.ratios.pToK,
+                        phosphateDeficit: result.deficitsLbsPerAcre.phosphateP2o5,
+                        cropType: engineInput.cropType,
+                        t,
+                      }),
+                      displayedPkForm,
+                      engineInput.cropType,
                       t,
-                    })}
+                    )}
                   </span>
                 </li>
               ))}

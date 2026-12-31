@@ -639,10 +639,6 @@ export const translations = {
         altAcre: "({amount} lbs/acre{followUp})",
         altGarden: "({amount} lbs / 1,000 sq ft{followUp})",
         altKgHa: "({amount} kg/ha{followUp})",
-        epsomRemainingBalance:
-          "Remaining balance: {lbsPerAcre} lbs/acre ({lbsPer1000SqFt} lbs/1,000 sq ft) — apply in capped doses of max 200 lbs/acre (4.6 lbs/1,000 sq ft) per season.",
-        epsomRemainingBalanceUnits:
-          "Remaining balance: {primary} ({alternate}) — apply in capped doses of max 200 lbs/acre (4.6 lbs/1,000 sq ft) per season.",
         traceAmendments: "Trace Amendments",
         alerts: "Alerts",
       },
@@ -689,10 +685,6 @@ export const translations = {
         noAmendments: "No mineral amendments recommended for this reading.",
         apply: "Apply {primary} ({alternate}).",
         followUpApply: "Follow-up: Apply {primary} ({alternate}).",
-        epsomRemainingBalance:
-          "Remaining balance: {lbsPerAcre} lbs/acre ({lbsPer1000SqFt} lbs/1,000 sq ft) — apply in capped doses of max 200 lbs/acre (4.6 lbs/1,000 sq ft) per season.",
-        epsomRemainingBalanceUnits:
-          "Remaining balance: {primary} ({alternate}) — apply in capped doses of max 200 lbs/acre (4.6 lbs/1,000 sq ft) per season.",
         amountLbsAcre: "{amount} lbs/acre",
         amountGarden: "{amount} lbs/1,000 sq ft",
         amountKgHa: "{amount} kg/ha",
@@ -784,7 +776,7 @@ export const translations = {
           softRockCap:
             "Soft rock phosphate exceeds the {cap} lbs/acre per-season cap. Apply the listed amount this season; spread the remainder over subsequent seasons.",
           epsomCap:
-            "Epsom salts capped at {capAcre} lbs/acre per season. Apply the listed amount this season; carry the remainder to later seasons.",
+            "Epsom salts capped at {capAcre} lbs/acre per season. Apply the listed amount this season and re-test.",
           mgDeferredCaP:
             "Reams principle — balance Ca and P first; Mg availability follows.",
           mgOveremphasized:
@@ -809,8 +801,6 @@ export const translations = {
             "Apply {thisSeason} lbs/acre this season (cap {cap} lbs/acre per season); apply the remaining {followUp} lbs/acre over {seasons} subsequent seasons.",
           applicationFollowUp:
             "Apply {cap} lbs/acre per application; apply the remaining {followUp} lbs/acre as follow-up application(s), respecting the {cap} lbs/acre per-application cap.",
-          epsomFollowUp:
-            "Apply {thisSeason} lbs/acre this season (cap {cap} lbs/acre per season); carry the remaining {followUp} lbs/acre to later seasons.",
         },
         reason: {
           softRock:
@@ -832,7 +822,7 @@ export const translations = {
           ammoniumSulfate:
             "Supply {deficit} lbs/acre NH₄ deficit with ammonium sulfate (≈{pct}% N). Cap {cap} lbs/acre per application. NH₄⁺ (cation) drives vegetative/leaf/stem growth.",
           epsomSalts:
-            "Supplies {deficit} lbs/acre Mg deficit toward {ideal}:1 Ca:Mg (≈{pct}% Mg).",
+            "Mg deficit {deficit} lbs/acre. Do not attempt to fill this with Epsom salts — Reams' approach is to balance Ca and P first and re-test. If Mg is still low after Ca and P are on target, apply up to {cap} lbs/acre of Epsom salts per season and re-test.",
           unmeasuredSoluble:
             "{reason} Rate reduced 50% because ERGS was not measured.",
         },
@@ -1496,10 +1486,6 @@ export const translations = {
         altAcre: "({amount} lbs/acre{followUp})",
         altGarden: "({amount} lbs / 1,000 sq ft{followUp})",
         altKgHa: "({amount} kg/ha{followUp})",
-        epsomRemainingBalance:
-          "Saldo restante: {lbsPerAcre} lbs/acre ({lbsPer1000SqFt} lbs/1,000 sq ft) — aplicar en dosis limitadas de máx. 200 lbs/acre (4.6 lbs/1,000 sq ft) por temporada.",
-        epsomRemainingBalanceUnits:
-          "Saldo restante: {primary} ({alternate}) — aplicar en dosis limitadas de máx. 200 lbs/acre (4.6 lbs/1,000 sq ft) por temporada.",
         traceAmendments: "Enmiendas de traza",
         alerts: "Alertas",
       },
@@ -1546,10 +1532,6 @@ export const translations = {
         noAmendments: "No se recomiendan enmiendas minerales para esta lectura.",
         apply: "Aplicar {primary} ({alternate}).",
         followUpApply: "Seguimiento: Aplicar {primary} ({alternate}).",
-        epsomRemainingBalance:
-          "Saldo restante: {lbsPerAcre} lbs/acre ({lbsPer1000SqFt} lbs/1,000 sq ft) — aplicar en dosis limitadas de máx. 200 lbs/acre (4.6 lbs/1,000 sq ft) por temporada.",
-        epsomRemainingBalanceUnits:
-          "Saldo restante: {primary} ({alternate}) — aplicar en dosis limitadas de máx. 200 lbs/acre (4.6 lbs/1,000 sq ft) por temporada.",
         amountLbsAcre: "{amount} lbs/acre",
         amountGarden: "{amount} lbs/1,000 sq ft",
         amountKgHa: "{amount} kg/ha",
@@ -1642,7 +1624,7 @@ export const translations = {
           softRockCap:
             "El fosfato de roca suave excede el límite de {cap} lbs/acre por temporada. Aplique la cantidad indicada esta temporada; distribuya el resto en temporadas posteriores.",
           epsomCap:
-            "Sales de Epsom limitadas a {capAcre} lbs/acre por temporada. Aplique la cantidad indicada esta temporada; lleve el resto a temporadas posteriores.",
+            "Sales de Epsom limitadas a {capAcre} lbs/acre por temporada. Aplique la cantidad indicada esta temporada y vuelva a analizar.",
           mgDeferredCaP:
             "Principio Reams — equilibra Ca y P primero; la disponibilidad de Mg sigue.",
           mgOveremphasized:
@@ -1667,8 +1649,6 @@ export const translations = {
             "Aplique {thisSeason} lbs/acre esta temporada (límite {cap} lbs/acre por temporada); aplique los {followUp} lbs/acre restantes en {seasons} temporadas posteriores.",
           applicationFollowUp:
             "Aplique {cap} lbs/acre por aplicación; aplique los {followUp} lbs/acre restantes como aplicación(es) de seguimiento, respetando el límite de {cap} lbs/acre por aplicación.",
-          epsomFollowUp:
-            "Aplique {thisSeason} lbs/acre esta temporada (límite {cap} lbs/acre por temporada); lleve los {followUp} lbs/acre restantes a temporadas posteriores.",
         },
         reason: {
           softRock:
@@ -1690,7 +1670,7 @@ export const translations = {
           ammoniumSulfate:
             "Cubrir déficit de {deficit} lbs/acre de NH₄ con sulfato de amonio (≈{pct}% N). Tope {cap} lbs/acre por aplicación. El NH₄⁺ (catión) impulsa el crecimiento vegetativo de hojas/tallos.",
           epsomSalts:
-            "Aporta {deficit} lbs/acre de déficit de Mg hacia Ca:Mg {ideal}:1 (≈{pct}% Mg).",
+            "Déficit de Mg {deficit} lbs/acre. No intentes cubrirlo con sales de Epsom — el enfoque de Reams es equilibrar Ca y P primero y volver a analizar. Si el Mg sigue bajo después de que Ca y P estén en objetivo, aplica hasta {cap} lbs/acre de sales de Epsom por temporada y vuelve a analizar.",
           unmeasuredSoluble:
             "{reason} Dosis reducida 50% porque ERGS no fue medido.",
         },

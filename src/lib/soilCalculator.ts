@@ -283,7 +283,7 @@ export const LBS_ACRE_TO_KG_HA = 1.12085;
 /** Max Epsom salts per application in lbs/acre (10 lbs/1,000 sq ft). */
 export const EPSOM_SALTS_APPLICATION_CAP =
   EPSOM_SALTS_CAP_LBS_PER_1000_SQFT * LBS_ACRE_TO_1000_SQFT;
-/** Max Epsom salts per season (lbs/acre). Remainder carries to later seasons. */
+/** Max Epsom salts per season (lbs/acre). */
 export const EPSOM_SALTS_SEASON_CAP = 200;
 export const INSECT_IMMUNITY_BRIX = 12;
 
@@ -1371,24 +1371,16 @@ export function calculateSoilBalance(
       const epsomLbs = (mgToSupply / EPSOM_SALTS_MG) * solubleFactor;
       const split = splitSeasonCap(epsomLbs, EPSOM_SALTS_SEASON_CAP);
       let epsomReason = soilEngineMsg(lang, "soil.engine.reason.epsomSalts", {
-        deficit: String(round1(mgToSupply)),
-        pct: String(EPSOM_SALTS_MG * 100),
-        ideal: String(CA_MG_RATIO_IDEAL),
+        deficit: String(round1(magnesiumDeficit)),
+        cap: String(round1(EPSOM_SALTS_SEASON_CAP)),
       });
       epsomReason = unmeasuredSolubleReason(epsomReason, input.ergs, lang);
-      if (split.followUp > 0) {
-        epsomReason = `${epsomReason} ${soilEngineMsg(lang, "soil.engine.split.epsomFollowUp", {
-          thisSeason: String(round1(split.thisSeason)),
-          cap: String(round1(EPSOM_SALTS_SEASON_CAP)),
-          followUp: String(round1(split.followUp)),
-        })}`;
-      }
       amendments.push({
         productId: "epsomSalts",
         product: localizedProduct(lang, "epsomSalts"),
         lbsPerAcre: round1(epsomLbs),
         thisSeasonLbsPerAcre: round1(split.thisSeason),
-        followUpLbsPerAcre: round1(split.followUp),
+        followUpLbsPerAcre: 0,
         reason: epsomReason,
       });
       if (epsomLbs > EPSOM_SALTS_SEASON_CAP) {

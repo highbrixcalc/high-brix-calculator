@@ -114,32 +114,6 @@ function formatPrintPrimary(
   }
 }
 
-/**
- * Epsom-only remaining-balance copy. The per-application dose matches the
- * 200 lbs/acre season cap (4.6 lbs/1,000 sq ft). Amount pair follows
- * recommendation units (imperial template or metric pair).
- */
-export function formatEpsomRemainingBalance(
-  followUpLbsPerAcre: number,
-  outputUnit: OutputUnit,
-  t: Translate,
-  keyPrefix: "soil.result" | "soil.print" = "soil.result",
-): string {
-  if (outputUnit === "kg_per_ha" || outputUnit === "kg_per_100_m2") {
-    const pair = formatPrintPrimary(followUpLbsPerAcre, outputUnit, t);
-    return interpolate(t(`${keyPrefix}.epsomRemainingBalanceUnits`), {
-      primary: pair.primary,
-      alternate: pair.alternate,
-    });
-  }
-  return interpolate(t(`${keyPrefix}.epsomRemainingBalance`), {
-    lbsPerAcre: formatAmount(followUpLbsPerAcre),
-    lbsPer1000SqFt: formatAmount(
-      fromLbsPerAcre(followUpLbsPerAcre, "lbs_per_1000_sqft"),
-    ),
-  });
-}
-
 function recommendationUnitLabel(unit: OutputUnit, t: Translate): string {
   switch (unit) {
     case "lbs_per_1000_sqft":
@@ -448,15 +422,6 @@ export function SoilPrintReport({
                 followAcre > 0 && !isEpsom
                   ? formatPrintPrimary(followAcre, outputUnit, t)
                   : null;
-              const epsomRemaining =
-                followAcre > 0 && isEpsom
-                  ? formatEpsomRemainingBalance(
-                      followAcre,
-                      outputUnit,
-                      t,
-                      "soil.print",
-                    )
-                  : null;
               return (
                 <article key={amendment.productId} className="print-amendment">
                   <h3>{amendment.product}</h3>
@@ -474,7 +439,6 @@ export function SoilPrintReport({
                       })}
                     </p>
                   ) : null}
-                  {epsomRemaining ? <p>{epsomRemaining}</p> : null}
                   <p>
                     {displayPkBasisCopy(
                       amendment.reason,

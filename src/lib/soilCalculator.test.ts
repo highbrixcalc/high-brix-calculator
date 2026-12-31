@@ -302,10 +302,12 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     const seasonCap = 200;
     expect(epsom!.lbsPerAcre).toBeCloseTo(fullEpsom, 0);
     expect(epsom!.thisSeasonLbsPerAcre).toBe(seasonCap);
-    expect(epsom!.followUpLbsPerAcre).toBeCloseTo(fullEpsom - seasonCap, 0);
+    expect(epsom!.followUpLbsPerAcre).toBe(0);
     expect(epsom!.product).toMatch(/Epsom/i);
-    expect(epsom!.reason).toMatch(/7:1|Mg deficit/i);
-    expect(epsom!.reason).toMatch(/later seasons/i);
+    expect(epsom!.reason).toBe(
+      "Mg deficit 288 lbs/acre. Do not attempt to fill this with Epsom salts — Reams' approach is to balance Ca and P first and re-test. If Mg is still low after Ca and P are on target, apply up to 200 lbs/acre of Epsom salts per season and re-test.",
+    );
+    expect(epsom!.reason).not.toMatch(/4336|2938|later seasons/i);
     expect(result.warnings.some((w) => w.code === "epsom_salts_cap")).toBe(true);
     expect(
       result.warnings.find((w) => w.code === "epsom_salts_cap")!.message,
@@ -393,7 +395,9 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     expect(cn!.product).toMatch(/Nitrato de calcio \(15\.5-0-0\)/);
     expect(cn!.reason).toMatch(/reproductiva|fructificación/i);
     expect(epsom!.product).toMatch(/Sal de Epsom/i);
-    expect(epsom!.reason).toMatch(/déficit de Mg|Ca:Mg/i);
+    expect(epsom!.reason).toMatch(/Déficit de Mg 288 lbs\/acre/);
+    expect(epsom!.reason).toMatch(/hasta 200 lbs\/acre/);
+    expect(epsom!.reason).not.toMatch(/restantes/);
     expect(
       es.warnings.find((w) => w.code === "mg_overemphasized")!.message,
     ).toMatch(/sobreenfatizarse/);
@@ -429,7 +433,7 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     ).toBe(false);
   });
 
-  it("caps Epsom at 200 lbs/acre and carries the remainder when Ca and P are met", () => {
+  it("caps Epsom at 200 lbs/acre and does not show carry-forward tonnage when Ca and P are met", () => {
     const result = calculateSoilBalance(
       baseInput({
         pH: 6.7,
@@ -446,12 +450,16 @@ describe("sample case: Mg wide ratio → Epsom Salts", () => {
     expect(epsom).toBeDefined();
     expect(epsom!.lbsPerAcre).toBeCloseTo(fullEpsom, 1);
     expect(epsom!.thisSeasonLbsPerAcre).toBe(200);
-    expect(epsom!.followUpLbsPerAcre).toBeCloseTo(fullEpsom - 200, 1);
-    expect(epsom!.reason).toMatch(/later seasons/i);
+    expect(epsom!.followUpLbsPerAcre).toBe(0);
+    expect(epsom!.reason).toBe(
+      "Mg deficit 425 lbs/acre. Do not attempt to fill this with Epsom salts — Reams' approach is to balance Ca and P first and re-test. If Mg is still low after Ca and P are on target, apply up to 200 lbs/acre of Epsom salts per season and re-test.",
+    );
+    expect(epsom!.reason).not.toMatch(/4136|4336/);
     const cap = result.warnings.find((w) => w.code === "epsom_salts_cap");
     expect(cap).toBeDefined();
     expect(cap!.message).toContain("200");
-    expect(cap!.message).toMatch(/later seasons/i);
+    expect(cap!.message).toMatch(/re-test/i);
+    expect(cap!.message).not.toMatch(/later seasons/i);
     expect(
       result.warnings.some((w) => w.code === "mg_deferred_ca_p"),
     ).toBe(false);

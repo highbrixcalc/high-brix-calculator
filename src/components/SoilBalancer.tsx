@@ -49,6 +49,11 @@ import {
   clearActiveSoilPh,
   rememberActiveSoilPh,
 } from "@/lib/activeSoilReport";
+import {
+  parseSoilNumber,
+  validateDiyRequiredFields,
+  validateLabRequiredFields,
+} from "@/lib/soilFormValidation";
 
 type InputMode = "lab" | "diy";
 
@@ -82,29 +87,9 @@ const diyEmpty = {
   diyManganese: "",
 };
 
-/** Accept comma decimals ("5,2") used by some locales/keyboards. */
-function normalizeDecimal(v: string): string {
-  const t = v.trim();
-  if (/^-?\d+,\d+$/.test(t)) return t.replace(",", ".");
-  return t;
-}
-
-/** Parse a non-empty numeric field. Empty → null (caller decides). Invalid → null. */
-function parseNum(v: string): number | null {
-  const t = v.trim();
-  if (t === "") return null;
-  const n = Number(normalizeDecimal(t));
-  return Number.isFinite(n) ? n : null;
-}
-
-/** Empty optional nutrients mean 0; invalid non-empty also becomes 0 (legacy). Prefer parseNum for required fields. */
-function num(v: string): number {
-  return parseNum(v) ?? 0;
-}
-
 /** Optional traces stay unset when blank. Never coerce a missing reading to 0. */
 function optionalTrace(v: string): number | undefined {
-  return parseNum(v) ?? undefined;
+  return parseSoilNumber(v) ?? undefined;
 }
 
 function TraceMineralsSection({
@@ -163,10 +148,6 @@ function TraceMineralsSection({
       </div>
     </details>
   );
-}
-
-function inRange(n: number, min: number, max: number): boolean {
-  return Number.isFinite(n) && n >= min && n <= max;
 }
 
 interface DiyQuickPickChip {
@@ -626,11 +607,21 @@ export function SoilBalancer() {
   function submitLab() {
     if (labExtractionLocked) return;
 
-    const pH = parseNum(labFields.pH);
-    if (pH === null || !inRange(pH, 0, 14)) {
-      setFormError(t("soil.errors.phRange"));
+    const validated = validateLabRequiredFields(labFields);
+    if (!validated.ok) {
+      setFormError(t(validated.errorKey));
       return;
     }
+    const {
+      pH,
+      calcium,
+      magnesium,
+      phosphate,
+      potash,
+      nitrateNo3,
+      ammoniumNh4,
+      ergs,
+    } = validated.values;
 
     setFormError(null);
     setReportNonce((n) => n + 1);
@@ -641,13 +632,13 @@ export function SoilBalancer() {
         unit,
         cropType,
         pH,
-        calcium: num(labFields.calcium),
-        magnesium: num(labFields.magnesium),
-        phosphate: num(labFields.phosphateP2o5),
-        potash: num(labFields.potashK2o),
-        nitrateNo3: num(labFields.nitrateNo3),
-        ammoniumNh4: num(labFields.ammoniumNh4),
-        ergs: num(labFields.ergs),
+        calcium,
+        magnesium,
+        phosphate,
+        potash,
+        nitrateNo3,
+        ammoniumNh4,
+        ergs,
         pkReportingForm,
         boron: optionalTrace(labFields.boron),
         copper: optionalTrace(labFields.copper),
@@ -662,40 +653,21 @@ export function SoilBalancer() {
   }
 
   function submitDiy() {
-    const diyPh = parseNum(diyFields.diyPh);
-    const diyEc =
-      diyErgsSource === "not_measured" ? null : parseNum(diyFields.diyEc);
-    const diyMagnesium = num(diyFields.diyMagnesium);
-    const diyCalcium = num(diyFields.diyCalcium);
-    const diyPhosphate = num(diyFields.diyPhosphate);
-    const diyPotash = num(diyFields.diyPotash);
-    const diyNitrate = num(diyFields.diyNitrate);
-    const diyAmmonia = num(diyFields.diyAmmonia);
-
-    if (!diyFields.diyMagnesium.trim()) {
-      setFormError(t("soil.errors.magnesiumRequired"));
+    const validated = validateDiyRequiredFields(diyFields, diyErgsSource);
+    if (!validated.ok) {
+      setFormError(t(validated.errorKey));
       return;
     }
-    if (!diyFields.diyCalcium.trim() || !diyFields.diyPhosphate.trim()) {
-      setFormError(t("soil.errors.calciumPhosphateRequired"));
-      return;
-    }
-    if (diyPh === null || !inRange(diyPh, 0, 14)) {
-      setFormError(t("soil.errors.phRange"));
-      return;
-    }
-    if (diyErgsSource !== "not_measured" && (diyEc === null || !(diyEc >= 0))) {
-      setFormError(
-        diyErgsSource === "direct_ergs"
-          ? t("soil.errors.ergsReading")
-          : t("soil.errors.conductivityReading"),
-      );
-      return;
-    }
-    if (!(diyMagnesium >= 0) || !(diyCalcium >= 0) || !(diyPhosphate >= 0) || !(diyPotash >= 0) || !(diyNitrate >= 0) || !(diyAmmonia >= 0)) {
-      setFormError(t("soil.errors.nutrientsNonNegative"));
-      return;
-    }
+    const {
+      diyPh,
+      diyEc,
+      diyMagnesium,
+      diyCalcium,
+      diyPhosphate,
+      diyPotash,
+      diyNitrate,
+      diyAmmonia,
+    } = validated.values;
 
     setFormError(null);
     setReportNonce((n) => n + 1);
@@ -779,6 +751,7 @@ export function SoilBalancer() {
     <div className="space-y-5">
       <form
         className="panel space-y-4 p-4 sm:p-5"
+        noValidate
         onSubmit={(e) => {
           e.preventDefault();
           if (mode === "lab") {
@@ -953,11 +926,7 @@ export function SoilBalancer() {
                         [key]: e.target.value,
                       }))
                     }
-                    required={
-                      key === "pH" ||
-                      key === "calcium" ||
-                      key === "phosphateP2o5"
-                    }
+                    required
                     placeholder={key === "pH" ? "6.2" : "0"}
                   />
                 </label>
@@ -1094,6 +1063,7 @@ export function SoilBalancer() {
                   <select
                     className="field"
                     value={diyErgsSource}
+                    required
                     onChange={(e) => {
                       setDiyErgsSource(e.target.value as DiyErgsSource);
                       setEngineInput(null);
@@ -1104,7 +1074,6 @@ export function SoilBalancer() {
                   >
                     <option value="ec_pen">{t("soil.form.pocketEcPen")}</option>
                     <option value="direct_ergs">{t("soil.form.professionalErgs")}</option>
-                    <option value="not_measured">{t("soil.form.noErgsSkip")}</option>
                   </select>
                 </label>
 
@@ -1181,24 +1150,19 @@ export function SoilBalancer() {
                     </label>
                   ) : null}
 
-                  {diyErgsSource === "not_measured" ? (
-                    <p className="text-sm text-[var(--ink-muted)]">
-                      {t("soil.diy.notMeasuredNote")}
-                    </p>
-                  ) : null}
                 </div>
               </div>
 
               {(
                 [
-                  ["diyCalcium", t("soil.form.calcium"), true],
-                  ["diyMagnesium", t("soil.form.magnesium"), true],
-                  ["diyPhosphate", t("soil.form.phosphate"), true],
-                  ["diyPotash", t("soil.form.potash"), false],
-                  ["diyNitrate", t("soil.form.nitrate"), false],
-                  ["diyAmmonia", t("soil.form.ammonium"), false],
+                  ["diyCalcium", t("soil.form.calcium")],
+                  ["diyMagnesium", t("soil.form.magnesium")],
+                  ["diyPhosphate", t("soil.form.phosphate")],
+                  ["diyPotash", t("soil.form.potash")],
+                  ["diyNitrate", t("soil.form.nitrate")],
+                  ["diyAmmonia", t("soil.form.ammonium")],
                 ] as const
-              ).map(([key, nutrient, required]) => {
+              ).map(([key, nutrient]) => {
                 const unitSuffix =
                   diyNutrientUnit === "ppm" ? "ppm" : "lbs/acre";
                 const label = interpolate(t("soil.form.nutrientWithUnit"), {
@@ -1219,7 +1183,7 @@ export function SoilBalancer() {
                             [key]: e.target.value,
                           }))
                         }
-                        required={required}
+                        required
                         placeholder="0"
                       />
                     </label>

@@ -50,42 +50,14 @@ import {
   rememberActiveSoilPh,
 } from "@/lib/activeSoilReport";
 import {
+  DIY_EMPTY_FIELDS,
+  LAB_EMPTY_FIELDS,
   parseSoilNumber,
   validateDiyRequiredFields,
   validateLabRequiredFields,
 } from "@/lib/soilFormValidation";
 
 type InputMode = "lab" | "diy";
-
-const labEmpty = {
-  pH: "6.2",
-  calcium: "",
-  magnesium: "",
-  phosphateP2o5: "",
-  potashK2o: "",
-  nitrateNo3: "40",
-  ammoniumNh4: "40",
-  ergs: "400",
-  boron: "",
-  copper: "",
-  iron: "",
-  manganese: "",
-  zinc: "",
-};
-
-const diyEmpty = {
-  diyPh: "6.2",
-  diyEc: "400",
-  diyMagnesium: "",
-  diyCalcium: "",
-  diyPhosphate: "",
-  diyPotash: "",
-  diyNitrate: "40",
-  diyAmmonia: "40",
-  diyCopper: "",
-  diyIron: "",
-  diyManganese: "",
-};
 
 /** Optional traces stay unset when blank. Never coerce a missing reading to 0. */
 function optionalTrace(v: string): number | undefined {
@@ -552,9 +524,9 @@ export function SoilBalancer() {
   const [unit, setUnit] = useState<InputUnit>("lbs_per_acre");
   const [pkReportingForm, setPkReportingForm] =
     useState<PkReportingForm>("oxide");
-  const [labFields, setLabFields] = useState(labEmpty);
+  const [labFields, setLabFields] = useState(LAB_EMPTY_FIELDS);
 
-  const [diyFields, setDiyFields] = useState(diyEmpty);
+  const [diyFields, setDiyFields] = useState(DIY_EMPTY_FIELDS);
   const [diyEcUnit, setDiyEcUnit] = useState<DiyEcUnit>("uS/cm");
   const [diyErgsSource, setDiyErgsSource] =
     useState<DiyErgsSource>("ec_pen");
@@ -927,7 +899,6 @@ export function SoilBalancer() {
                       }))
                     }
                     required
-                    placeholder={key === "pH" ? "6.2" : "0"}
                   />
                 </label>
               ))}
@@ -1047,7 +1018,6 @@ export function SoilBalancer() {
                       }))
                     }
                     required
-                    placeholder="6.2"
                   />
                 </label>
                 <DiyQuickPickChips
@@ -1107,7 +1077,6 @@ export function SoilBalancer() {
                             }))
                           }
                           required
-                          placeholder="400"
                           aria-labelledby="diy-ec-label"
                         />
                         <div className="w-[7.5rem] shrink-0">
@@ -1145,7 +1114,6 @@ export function SoilBalancer() {
                           }))
                         }
                         required
-                        placeholder="400"
                       />
                     </label>
                   ) : null}
@@ -1184,7 +1152,6 @@ export function SoilBalancer() {
                           }))
                         }
                         required
-                        placeholder="0"
                       />
                     </label>
                     <DiyQuickPickChips

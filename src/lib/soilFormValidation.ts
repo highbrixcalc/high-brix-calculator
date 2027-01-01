@@ -39,6 +39,29 @@ export interface LabRequiredFields {
   ergs: string;
 }
 
+/** Lab required readings start blank. Traces stay empty and optional. */
+export const LAB_EMPTY_FIELDS: LabRequiredFields & {
+  boron: string;
+  copper: string;
+  iron: string;
+  manganese: string;
+  zinc: string;
+} = {
+  pH: "",
+  calcium: "",
+  magnesium: "",
+  phosphateP2o5: "",
+  potashK2o: "",
+  nitrateNo3: "",
+  ammoniumNh4: "",
+  ergs: "",
+  boron: "",
+  copper: "",
+  iron: "",
+  manganese: "",
+  zinc: "",
+};
+
 export interface LabRequiredValues {
   pH: number;
   calcium: number;
@@ -60,6 +83,25 @@ export interface DiyRequiredFields {
   diyNitrate: string;
   diyAmmonia: string;
 }
+
+/** DIY required readings start blank, including pH, nitrogen, and EC/ERGS. */
+export const DIY_EMPTY_FIELDS: DiyRequiredFields & {
+  diyCopper: string;
+  diyIron: string;
+  diyManganese: string;
+} = {
+  diyPh: "",
+  diyEc: "",
+  diyMagnesium: "",
+  diyCalcium: "",
+  diyPhosphate: "",
+  diyPotash: "",
+  diyNitrate: "",
+  diyAmmonia: "",
+  diyCopper: "",
+  diyIron: "",
+  diyManganese: "",
+};
 
 export interface DiyRequiredValues {
   diyPh: number;

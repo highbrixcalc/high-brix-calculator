@@ -7,6 +7,8 @@ import {
   resolveDiyErgs,
 } from "@/lib/diyAdapter";
 import {
+  DIY_EMPTY_FIELDS,
+  LAB_EMPTY_FIELDS,
   validateDiyRequiredFields,
   validateLabRequiredFields,
 } from "./soilFormValidation";
@@ -33,6 +35,38 @@ const diyFilled = {
   diyAmmonia: "40",
 };
 
+describe("starting required fields", () => {
+  it("starts every lab required field blank", () => {
+    expect(LAB_EMPTY_FIELDS.pH).toBe("");
+    expect(LAB_EMPTY_FIELDS.calcium).toBe("");
+    expect(LAB_EMPTY_FIELDS.magnesium).toBe("");
+    expect(LAB_EMPTY_FIELDS.phosphateP2o5).toBe("");
+    expect(LAB_EMPTY_FIELDS.potashK2o).toBe("");
+    expect(LAB_EMPTY_FIELDS.nitrateNo3).toBe("");
+    expect(LAB_EMPTY_FIELDS.ammoniumNh4).toBe("");
+    expect(LAB_EMPTY_FIELDS.ergs).toBe("");
+    expect(validateLabRequiredFields(LAB_EMPTY_FIELDS)).toEqual({
+      ok: false,
+      errorKey: "soil.errors.requiredFields",
+    });
+  });
+
+  it("starts every DIY required field blank", () => {
+    expect(DIY_EMPTY_FIELDS.diyPh).toBe("");
+    expect(DIY_EMPTY_FIELDS.diyCalcium).toBe("");
+    expect(DIY_EMPTY_FIELDS.diyMagnesium).toBe("");
+    expect(DIY_EMPTY_FIELDS.diyPhosphate).toBe("");
+    expect(DIY_EMPTY_FIELDS.diyPotash).toBe("");
+    expect(DIY_EMPTY_FIELDS.diyNitrate).toBe("");
+    expect(DIY_EMPTY_FIELDS.diyAmmonia).toBe("");
+    expect(DIY_EMPTY_FIELDS.diyEc).toBe("");
+    expect(validateDiyRequiredFields(DIY_EMPTY_FIELDS, "ec_pen")).toEqual({
+      ok: false,
+      errorKey: "soil.errors.requiredFields",
+    });
+  });
+});
+
 describe("lab required fields", () => {
   it("accepts a complete lab report", () => {
     const result = validateLabRequiredFields(labFilled);
@@ -43,9 +77,10 @@ describe("lab required fields", () => {
     }
   });
 
-  it("accepts typed 0 on every required lab field except keeping pH in range", () => {
+  it("accepts typed 0 on every required lab field", () => {
     const result = validateLabRequiredFields({
       ...labFilled,
+      pH: "0",
       calcium: "0",
       magnesium: "0",
       phosphateP2o5: "0",
@@ -56,6 +91,7 @@ describe("lab required fields", () => {
     });
     expect(result.ok).toBe(true);
     if (result.ok) {
+      expect(result.values.pH).toBe(0);
       expect(result.values.calcium).toBe(0);
       expect(result.values.magnesium).toBe(0);
       expect(result.values.phosphate).toBe(0);
@@ -103,6 +139,7 @@ describe("DIY required fields", () => {
     const result = validateDiyRequiredFields(
       {
         ...diyFilled,
+        diyPh: "0",
         diyCalcium: "0",
         diyMagnesium: "0",
         diyPhosphate: "0",
@@ -115,6 +152,7 @@ describe("DIY required fields", () => {
     );
     expect(result.ok).toBe(true);
     if (result.ok) {
+      expect(result.values.diyPh).toBe(0);
       expect(result.values.diyCalcium).toBe(0);
       expect(result.values.diyEc).toBe(0);
     }

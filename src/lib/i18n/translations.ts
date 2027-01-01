@@ -559,7 +559,6 @@ export const translations = {
         ergsSource: "ERGS / Conductivity Source",
         pocketEcPen: "Pocket EC Pen",
         professionalErgs: "Professional ERGS Reading",
-        noErgsSkip: "No ERGS Reading (Skip)",
         ecConductivity: "EC (conductivity)",
         ecUnit: "EC unit",
         ergsMicromhos: "ERGS (micromhos)",
@@ -579,7 +578,7 @@ export const translations = {
           " Measure a 1:5 soil-to-distilled-water slurry with a pH meter or strips.",
         ergsStrong: "ERGS:",
         ergsRest:
-          " Optional. Choose an ERGS / conductivity source if you have a meter or a known micromho reading.",
+          " Choose the ERGS / conductivity source and enter the reading.",
         nutrientsStrong: "Nutrients:",
         nutrientsRest:
           " Use your kit's color chart; enter the midpoint if the color falls between two standards.",
@@ -587,8 +586,6 @@ export const translations = {
           "Mix 1 part dry soil + 2 parts distilled water, settle 15 min, and test the clear liquid.",
         ecConvertNote:
           "Converted to ERGS micromhos for the engine (1 µmho/cm = 1 µS/cm; TDS ppm uses the 500 scale).",
-        notMeasuredNote:
-          "ERGS will be recorded as Not Measured. Soluble fertilizer rates are reduced by 50% until you have a conductivity reading.",
         noBoronZinc: "LaMotte STH-14 does not test for Boron or Zinc.",
         resultsBanner:
           "DIY LaMotte reading. Results use the same Reams balancer with extraction fixed to LaMotte and nutrients as lbs/acre. DIY results are directional — best for tracking trends and what-if planning; use a lab RBTI report for a definitive baseline.",
@@ -596,9 +593,8 @@ export const translations = {
       },
       errors: {
         phRange: "pH must be a number between 0 and 14.",
-        magnesiumRequired:
-          "Magnesium is required for DIY kit readings (Ca:Mg / lime rules).",
-        calciumPhosphateRequired: "Calcium and phosphate are required.",
+        requiredFields:
+          "pH, calcium, magnesium, phosphate, potash, nitrate, ammonium, and ERGS are required. Enter 0 only when that is the measured reading.",
         ergsReading: "Enter an ERGS reading of zero or greater.",
         conductivityReading: "Enter a conductivity reading of zero or greater.",
         nutrientsNonNegative: "Nutrient values must be zero or greater.",
@@ -1408,7 +1404,6 @@ export const translations = {
         ergsSource: "Fuente de ERGS / conductividad",
         pocketEcPen: "Medidor EC de bolsillo",
         professionalErgs: "Lectura profesional de ERGS",
-        noErgsSkip: "Sin lectura de ERGS (Omitir)",
         ecConductivity: "EC (conductividad)",
         ecUnit: "Unidad de EC",
         ergsMicromhos: "ERGS (micromhos)",
@@ -1428,7 +1423,7 @@ export const translations = {
           " Mide una suspensión 1:5 de suelo en agua destilada con medidor o tiras de pH.",
         ergsStrong: "ERGS:",
         ergsRest:
-          " Opcional. Elige una fuente de ERGS / conductividad si tienes un medidor o una lectura conocida en micromhos.",
+          " Elige la fuente de ERGS / conductividad e ingresa la lectura.",
         nutrientsStrong: "Nutrientes:",
         nutrientsRest:
           " Usa la carta de color de tu kit; ingresa el punto medio si el color cae entre dos estándares.",
@@ -1436,8 +1431,6 @@ export const translations = {
           "Mezcla 1 parte de suelo seco + 2 partes de agua destilada, deja reposar 15 min y prueba el líquido claro.",
         ecConvertNote:
           "Convertido a ERGS micromhos para el motor (1 µmho/cm = 1 µS/cm; TDS ppm usa la escala 500).",
-        notMeasuredNote:
-          "ERGS se registrará como No medido. Las dosis de fertilizante soluble se reducen 50% hasta que tengas una lectura de conductividad.",
         noBoronZinc: "LaMotte STH-14 no analiza boro ni zinc.",
         resultsBanner:
           "Lectura DIY LaMotte. Los resultados usan el mismo balanceador Reams con extracción fija en LaMotte y nutrientes en lbs/acre. Los resultados DIY son orientativos — útiles para tendencias y planificación de escenarios; usa un informe RBTI de laboratorio para una línea base definitiva.",
@@ -1445,9 +1438,8 @@ export const translations = {
       },
       errors: {
         phRange: "El pH debe ser un número entre 0 y 14.",
-        magnesiumRequired:
-          "El magnesio es obligatorio en lecturas del kit DIY (reglas Ca:Mg / cal).",
-        calciumPhosphateRequired: "Calcio y fosfato son obligatorios.",
+        requiredFields:
+          "pH, calcio, magnesio, fosfato, potasio, nitrato, amonio y ERGS son obligatorios. Ingresa 0 solo cuando esa sea la lectura medida.",
         ergsReading: "Ingresa una lectura de ERGS de cero o mayor.",
         conductivityReading:
           "Ingresa una lectura de conductividad de cero o mayor.",

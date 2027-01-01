@@ -523,7 +523,9 @@ export const translations = {
         brayUnsupported: "Bray (not supported)",
         olsenUnsupported: "Olsen (not supported)",
         morganTargetsNote:
-          "Targets assume Morgan extraction. Mehlich-3, Bray, and Olsen reports use different baselines.",
+          "Morgan extraction only. Mehlich-3, Bray, and Olsen reports use different baselines and are not supported.",
+        extractionUnsupported:
+          "Not supported — this calculator is calibrated for Morgan extraction only. Mehlich-3, Bray, and Olsen reports use different baselines and cannot be used here.",
         inputUnits: "Input units",
         ppmTimesTwo: "ppm (×2 → lbs/acre)",
         pkReportingForm: "P / K Reporting Form",
@@ -1369,7 +1371,9 @@ export const translations = {
         brayUnsupported: "Bray (no compatible)",
         olsenUnsupported: "Olsen (no compatible)",
         morganTargetsNote:
-          "Los objetivos asumen extracción Morgan. Los informes Mehlich-3, Bray y Olsen usan bases distintas.",
+          "Solo extracción Morgan. Los informes Mehlich-3, Bray y Olsen usan bases distintas y no son compatibles.",
+        extractionUnsupported:
+          "No compatible — esta calculadora está calibrada solo para extracción Morgan. Los informes Mehlich-3, Bray y Olsen usan bases distintas y no se pueden usar aquí.",
         inputUnits: "Unidades de entrada",
         ppmTimesTwo: "ppm (×2 → lbs/acre)",
         pkReportingForm: "Forma de reporte P / K",

@@ -3,6 +3,7 @@
 ## 1. Core Extraction & Unit Rules
 - **Supported Test Types:** Morgan Extraction (Lab) and LaMotte Soil Kit (DIY).
 - **Extraction Guardrail:** Display a prominent warning if a user tries to enter Mehlich-3, Bray, or Olsen test results, as Reams' target thresholds are strictly calibrated for Morgan/LaMotte extraction.
+- This soil calculator supports Morgan (Lab) only; the LaMotte DIY kit has a separate calculator.
 - **Standard Unit Conversion:** 
   - Default internal calculation unit is **lbs/acre** (based on a standard 6-inch furrow slice = 2,000,000 lbs of soil).
   - If user enters **ppm**, convert using: `lbs_per_acre = ppm * 2`.

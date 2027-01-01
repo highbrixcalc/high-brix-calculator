@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { SoilPageIntro } from "@/components/SoilPageIntro";
 import { SoilPrintReport } from "@/components/SoilPrintReport";
@@ -23,6 +23,7 @@ import { interpolate } from "@/lib/i18n/translations";
 import {
   calculateSoilBalance,
   convertAmendmentWeights,
+  UNSUPPORTED_EXTRACTIONS,
   fromLbsPerAcre,
   simulateAmendments,
   type AmendmentRecommendation,
@@ -110,14 +111,48 @@ function TraceMineralsSection({
   children,
   note,
   summary,
+  disabled = false,
 }: {
   children: ReactNode;
   note?: string;
   summary: string;
+  disabled?: boolean;
 }) {
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (disabled && detailsRef.current) {
+      detailsRef.current.open = false;
+    }
+  }, [disabled]);
+
   return (
-    <details className="rounded-xl border border-[var(--line)] bg-[rgba(61,90,64,0.04)] p-3">
-      <summary className="cursor-pointer list-none text-sm font-semibold text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+    <details
+      ref={detailsRef}
+      className={`rounded-xl border border-[var(--line)] bg-[rgba(61,90,64,0.04)] p-3 ${
+        disabled ? "opacity-60" : ""
+      }`}
+      onToggle={(e) => {
+        if (disabled) {
+          e.currentTarget.open = false;
+        }
+      }}
+    >
+      <summary
+        className={`list-none text-sm font-semibold text-[var(--ink)] [&::-webkit-details-marker]:hidden ${
+          disabled ? "cursor-not-allowed" : "cursor-pointer"
+        }`}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={(e) => {
+          if (disabled) e.preventDefault();
+        }}
+        onKeyDown={(e) => {
+          if (disabled && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+          }
+        }}
+      >
         {summary}
       </summary>
       <div className="mt-3 space-y-3">
@@ -568,6 +603,9 @@ export function SoilBalancer() {
 
   const unitLabel = recommendationUnitLabel(outputUnit, t);
 
+  const labExtractionLocked =
+    mode === "lab" && UNSUPPORTED_EXTRACTIONS.includes(extraction);
+
   const cropPkForm: PkReportingForm =
     mode === "lab" ? pkReportingForm : "oxide";
   const displayedPkForm: PkReportingForm =
@@ -586,6 +624,8 @@ export function SoilBalancer() {
   }
 
   function submitLab() {
+    if (labExtractionLocked) return;
+
     const pH = parseNum(labFields.pH);
     if (pH === null || !inRange(pH, 0, 14)) {
       setFormError(t("soil.errors.phRange"));
@@ -705,6 +745,17 @@ export function SoilBalancer() {
     clearActiveSoilPh();
   }
 
+  function handleExtractionChange(next: ExtractionMethod) {
+    setExtraction(next);
+    if (UNSUPPORTED_EXTRACTIONS.includes(next)) {
+      setFormError(null);
+      setEngineInput(null);
+      setSubmittedMode(null);
+      setReportGeneratedAt("");
+      clearActiveSoilPh();
+    }
+  }
+
   function fillDiyPhChip(value: number) {
     setDiyFields((prev) => ({ ...prev, diyPh: value.toFixed(1) }));
   }
@@ -730,8 +781,10 @@ export function SoilBalancer() {
         className="panel space-y-4 p-4 sm:p-5"
         onSubmit={(e) => {
           e.preventDefault();
-          if (mode === "lab") submitLab();
-          else submitDiy();
+          if (mode === "lab") {
+            if (labExtractionLocked) return;
+            submitLab();
+          } else submitDiy();
         }}
       >
         <SoilPageIntro />
@@ -810,8 +863,13 @@ export function SoilBalancer() {
                 <select
                   className="field"
                   value={extraction}
+                  aria-describedby={
+                    labExtractionLocked
+                      ? "soil-extraction-unsupported"
+                      : undefined
+                  }
                   onChange={(e) =>
-                    setExtraction(e.target.value as ExtractionMethod)
+                    handleExtractionChange(e.target.value as ExtractionMethod)
                   }
                 >
                   <option value="morgan">{t("soil.form.morganLab")}</option>
@@ -835,6 +893,15 @@ export function SoilBalancer() {
             <p className="text-xs text-[var(--ink-muted)]">
               {t("soil.form.morganTargetsNote")}
             </p>
+            {labExtractionLocked ? (
+              <p
+                id="soil-extraction-unsupported"
+                className="rounded-xl border border-[var(--warn)] bg-[rgba(196,154,42,0.12)] p-3 text-sm text-[var(--ink)]"
+                role="status"
+              >
+                {t("soil.form.extractionUnsupported")}
+              </p>
+            ) : null}
 
             <label className="block">
               <span className="label">{t("soil.form.pkReportingForm")}</span>
@@ -879,6 +946,7 @@ export function SoilBalancer() {
                     className="field"
                     inputMode="decimal"
                     value={labFields[key]}
+                    disabled={labExtractionLocked}
                     onChange={(e) =>
                       setLabFields((prev) => ({
                         ...prev,
@@ -896,7 +964,10 @@ export function SoilBalancer() {
               ))}
             </div>
 
-            <TraceMineralsSection summary={t("soil.form.traceMinerals")}>
+            <TraceMineralsSection
+              summary={t("soil.form.traceMinerals")}
+              disabled={labExtractionLocked}
+            >
               {(
                 [
                   ["boron", t("soil.form.boronPpm")],
@@ -912,6 +983,7 @@ export function SoilBalancer() {
                     className="field"
                     inputMode="decimal"
                     value={labFields[key]}
+                    disabled={labExtractionLocked}
                     onChange={(e) =>
                       setLabFields((prev) => ({
                         ...prev,
@@ -1201,7 +1273,11 @@ export function SoilBalancer() {
           </p>
         )}
 
-        <button type="submit" className="btn btn-primary calculator-submit w-full sm:w-auto">
+        <button
+          type="submit"
+          className="btn btn-primary calculator-submit w-full sm:w-auto"
+          disabled={labExtractionLocked}
+        >
           {t("soil.form.balanceSoil")}
         </button>
       </form>

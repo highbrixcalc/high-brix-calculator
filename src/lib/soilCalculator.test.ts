@@ -902,6 +902,79 @@ describe("optional trace minerals", () => {
     );
   });
 
+  it("skips null traces the same way as omitted traces", () => {
+    const omitted = calculateSoilBalance(baseInput());
+    const nulls = calculateSoilBalance(
+      baseInput({
+        boron: null,
+        copper: null,
+        iron: null,
+        manganese: null,
+        zinc: null,
+      }),
+    );
+
+    expect(nulls.traceAmendments).toBeUndefined();
+    expect(nulls.traceDeferredMessage).toBeUndefined();
+    expect(nulls.traceNotes).toBeUndefined();
+    expect(nulls.ratios).toEqual(omitted.ratios);
+    expect(nulls.deficitsLbsPerAcre).toEqual(omitted.deficitsLbsPerAcre);
+    expect(nulls.warnings.map((w) => w.code)).toEqual(
+      omitted.warnings.map((w) => w.code),
+    );
+  });
+
+  it("recommends only the entered trace when the other traces are blank", () => {
+    const result = calculateSoilBalance(
+      baseInput({
+        calcium: 4000,
+        zinc: 0.5,
+      }),
+    );
+
+    expect(result.traceDeferredMessage).toBeUndefined();
+    expect(result.traceAmendments?.map((a) => a.mineral)).toEqual(["zinc"]);
+    expect(result.traceNotes).toBeUndefined();
+  });
+
+  it("does not treat blank traces as a zero reading for ratios or alerts", () => {
+    const blank = calculateSoilBalance(baseInput());
+    const zeros = calculateSoilBalance(
+      baseInput({
+        boron: 0,
+        copper: 0,
+        iron: 0,
+        manganese: 0,
+        zinc: 0,
+      }),
+    );
+
+    expect(blank.ratios).toEqual(zeros.ratios);
+    expect(blank.deficitsLbsPerAcre).toEqual(zeros.deficitsLbsPerAcre);
+    expect(blank.warnings.map((w) => w.code)).toEqual(
+      zeros.warnings.map((w) => w.code),
+    );
+    expect(zeros.traceAmendments?.map((a) => a.mineral).sort()).toEqual([
+      "boron",
+      "copper",
+      "iron",
+      "manganese",
+      "zinc",
+    ]);
+    expect(blank.traceAmendments).toBeUndefined();
+  });
+
+  it("does not raise the high-pH iron alert when iron is blank", () => {
+    const blank = calculateSoilBalance(baseInput({ pH: 7.5 }));
+    const enteredZero = calculateSoilBalance(baseInput({ pH: 7.5, iron: 0 }));
+
+    expect(blank.warnings.some((w) => w.code === "iron_high_ph")).toBe(false);
+    expect(blank.traceNotes).toBeUndefined();
+    expect(enteredZero.warnings.some((w) => w.code === "iron_high_ph")).toBe(
+      true,
+    );
+  });
+
   it("warns on high pH and skips Iron Sulfate when Iron is 2.0 ppm at pH 7.5", () => {
     const result = calculateSoilBalance(
       baseInput({

@@ -143,3 +143,21 @@ describe("fromLab elemental phosphorus", () => {
     expect(result.deficitsLbsPerAcre.phosphateP2o5).toBe(225);
   });
 });
+
+describe("fromLab blank traces", () => {
+  it("leaves omitted lab traces unset and skips trace recommendations", () => {
+    const engineInput = fromLab(labForm());
+
+    expect(engineInput.boron).toBeUndefined();
+    expect(engineInput.copper).toBeUndefined();
+    expect(engineInput.iron).toBeUndefined();
+    expect(engineInput.manganese).toBeUndefined();
+    expect(engineInput.zinc).toBeUndefined();
+
+    const result = calculateSoilBalance(engineInput);
+    expect(result.traceAmendments).toBeUndefined();
+    expect(result.traceDeferredMessage).toBeUndefined();
+    expect(result.traceNotes).toBeUndefined();
+    expect(result.warnings.some((w) => w.code === "iron_high_ph")).toBe(false);
+  });
+});

@@ -930,7 +930,7 @@ export function SoilBalancer() {
                         [key]: e.target.value,
                       }))
                     }
-                    placeholder="ppm"
+                    placeholder={t("soil.form.traceNotTested")}
                   />
                 </label>
               ))}

@@ -507,7 +507,7 @@ export const translations = {
         chip: "Soil balancing",
         title: "Balance the soil",
         subtitle:
-          "Enter a lab report (Morgan or LaMotte) or a LaMotte DIY kit reading. The engine converts units, checks extraction, ERGS, Ca:Mg and P:K, then recommends calcitic lime or gypsum, soft rock phosphate, and potassium sulfate — never muriate.",
+          "Enter a Morgan lab report, or a LaMotte DIY kit reading. The engine converts units, checks extraction, ERGS, Ca:Mg and P:K, then recommends calcitic lime or gypsum, soft rock phosphate, and potassium sulfate — never muriate.",
       },
       form: {
         inputMode: "Soil input mode",
@@ -1355,7 +1355,7 @@ export const translations = {
         chip: "Equilibrio del suelo",
         title: "Equilibra el suelo",
         subtitle:
-          "Ingresa un informe de laboratorio (Morgan o LaMotte) o una lectura del kit DIY LaMotte. El motor convierte unidades, revisa la extracción, ERGS, Ca:Mg y P:K, y recomienda cal calcítica o yeso, fosfato de roca blanda y sulfato de potasio — nunca muriato.",
+          "Ingresa un informe de laboratorio Morgan, o una lectura del kit DIY LaMotte. El motor convierte unidades, revisa la extracción, ERGS, Ca:Mg y P:K, y recomienda cal calcítica o yeso, fosfato de roca blanda y sulfato de potasio — nunca muriato.",
       },
       form: {
         inputMode: "Modo de entrada de suelo",
